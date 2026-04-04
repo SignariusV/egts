@@ -5,8 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2c7d48b3-50fb-4385-8b7d-c084807f4402" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/docs/1. Состав команд для конфигурирования (OK).xlsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/2. Передача траектории движения (ОК).xlsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/3. Передача профиля ускорения (ОК).xlsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/4. Передача обновлённого ПО (OK).xlsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/5. Передача настроек для УСВ (OK).xlsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/QWEN.md" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,9 +20,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="3BZ6K8o5ValjBrajEWd3YJ66V6O" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -30,7 +34,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master"
+    "git-widget-placeholder": "initial-state"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -54,5 +58,27 @@
       <updated>1774684179069</updated>
     </task>
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="Branch">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="master" />
+                </option>
+              </RecentGroup>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="HEAD" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
