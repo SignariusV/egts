@@ -1,0 +1,3571 @@
+[
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_GPRS_APN (SMS)(1)",
+    "hex_prefix": "01321a002a004004043317005000000000000000",
+    "length": 37,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "CT_COMCONF (SMS)(2)",
+    "hex_prefix": "01dc0d004600800404330a001000000000000000",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_SERVER_ADDRESS (SMS)(3)",
+    "hex_prefix": "01ab23002b0040040433200050",
+    "length": 13,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_SERVER_ADDRESS (SMS)(3)",
+    "hex_prefix": "01000000000000000000000204023230302e3230",
+    "length": 33,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0xc1"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "CT_COMCONF (SMS)(4)",
+    "hex_prefix": "016d0d004700800404330a0010",
+    "length": 13,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "CT_COMCONF (SMS)(4)",
+    "hex_prefix": "010000000000000000dc5b",
+    "length": 11,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xdc"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_UNIT_ID (SMS)(5)",
+    "hex_prefix": "013216002c004004043313005002000000000000",
+    "length": 30,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "CT_COMCONF (SMS)(6)",
+    "hex_prefix": "012b0d004800800404330a001002000000000000",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_SR_TERM_IDENTITY (7)",
+    "hex_prefix": "0100000016383630383033303636343438333133",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x30"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (8)",
+    "hex_prefix": "0100000b0010001e00003b2a000006002d0040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_SR_VEHICLE_DATA (9)",
+    "hex_prefix": "0103190031443447503235423033383130383737",
+    "length": 21,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x32"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (10)",
+    "hex_prefix": "0100000b0010001f00007d2b000006002e0040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "1. Состав команд для конфигурирования (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (12)",
+    "hex_prefix": "0100000b0010002c00006a20000006004b0080",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_TRACK_DATA (1)",
+    "hex_prefix": "015612002000400404330f005000000000000000",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "CT_COMCONF (2)",
+    "hex_prefix": "01df0d003c00800404330a001000000000000000",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_TERM_IDENTITY (3)",
+    "hex_prefix": "0100000016383630383033303636343438333133",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x30"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (4)",
+    "hex_prefix": "0100000b001000120000401e00000600210040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_VEHICLE_DATA (5)",
+    "hex_prefix": "0103190031443447503235423033383130383737",
+    "length": 21,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x32"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (6)",
+    "hex_prefix": "0100000b001000130000061f00000600220040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (8)",
+    "hex_prefix": "0100000b0010002000001114000006003f0080",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_TRACK_DATA (9)",
+    "hex_prefix": "01fb5c034000800a0a3e5903470000000089a6b9",
+    "length": 358,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_TRACK_DATA (9)",
+    "hex_prefix": "010ed63488135a89eab7719c7122d63488135a89",
+    "length": 513,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "2. Передача траектории движения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (10)",
+    "hex_prefix": "0100000b001000150000a321000006002400400a",
+    "length": 29,
+    "valid_hcs": true,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": null,
+    "first_diff_offset": 3,
+    "first_diff_expected": "0b",
+    "first_diff Actual": "09"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_ ACCEL_DATA (1)",
+    "hex_prefix": "01b512002500400404330f005000000000000000",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "CT_COMCONF (2)",
+    "hex_prefix": "01b30d004100800404330a001000000000000000",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_TERM_IDENTITY (3)",
+    "hex_prefix": "0100000016383630383033303636343438333133",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x30"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (4)",
+    "hex_prefix": "0100000b0010001700002f2300000600260040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_VEHICLE_DATA (5)",
+    "hex_prefix": "0103190031443447503235423033383130383737",
+    "length": 21,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x32"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (6)",
+    "hex_prefix": "0100000b0010001800009e2400000600270040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (8)",
+    "hex_prefix": "0100000b0010002500007e1900000600440080",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_ ACCEL_DATA (9)",
+    "hex_prefix": "0141980c4500800a0a14d507fa00000000000000",
+    "length": 3171,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_ ACCEL_DATA (9)",
+    "hex_prefix": "0100000000000500050000000000050000000000",
+    "length": 64,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x23"
+  },
+  {
+    "source": "3. Передача профиля ускорения (ОК).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (10)",
+    "hex_prefix": "0100000b0010001a00001226000006002900400a",
+    "length": 29,
+    "valid_hcs": true,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": null,
+    "first_diff_offset": 3,
+    "first_diff_expected": "0b",
+    "first_diff Actual": "09"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_TERM_IDENTITY (1)",
+    "hex_prefix": "0100000016383630383033303636343438333133",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x30"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (2)",
+    "hex_prefix": "0100000b0010000c00001318000006001b0040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_VEHICLE_DATA (3)",
+    "hex_prefix": "0103190031443447503235423033383130383737",
+    "length": 21,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x32"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (4)",
+    "hex_prefix": "0100000b0010000d00005519000006001c0040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (6)",
+    "hex_prefix": "0100000b0010001a0000120e00000600390080",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01be10c81e00400909210dc8000000000200",
+    "length": 18,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x21"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01002202194d00504b0304140006000800000021",
+    "length": 26,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01000031080000130008025b436f6e74656e745f",
+    "length": 739,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x08"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "019bbe671a4dd40ab2b188f8242c55f10f1f1557",
+    "length": 1015,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "010000ffff0300504b0304140006000800000021",
+    "length": 26,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x03"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0100004e0600001c0008",
+    "length": 10,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x08"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01776f72642f5f72656c732f646f63756d656e74",
+    "length": 32,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0100000000000000000000000000000000000000",
+    "length": 652,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0xc1"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01acaaaeaaeed6adb4d1afa2c2a2ad25283bcee1",
+    "length": 22,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "012848fe4491b6e53b79573a5adad5da924c511b",
+    "length": 284,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f9c6f3ddf6b668436777ffdad6dea01b759f26",
+    "length": 311,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0167bc60b89356159f8f5e9c7a1abcb8d3b99e74",
+    "length": 97,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01cf9787deec660e62faf25eabdb7a5dbc9573cf",
+    "length": 456,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ebcdb099af0a2971143e11ff1e87cfc3a765cd",
+    "length": 44,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0188c7bd9b02180fc3e3de2d",
+    "length": 12,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "018e07e2d8b3f0b9163ed0c4b9fbbdf7c3a3de7b",
+    "length": 59,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x3e"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e09147f0a37fd5779ab8fd49ef76f86df8b5fc",
+    "length": 134,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0100dca626c70c8caa7102624200642f970048d9",
+    "length": 22,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01d000a18b7b6b30d7d60307807d067acbedc0f1",
+    "length": 162,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xd6"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01efcf8060f170677be5e8941b83838a60a5042b",
+    "length": 326,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0167469ebde383a3c85230a37e15af8f3c0fbf8b",
+    "length": 339,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "017da2feccc6c6e270e686e2c7724ebb2fa7a6de",
+    "length": 761,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ddda41ab0bb978b6442ba494dd6ded885e6750",
+    "length": 811,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0132e99dbc9246403ce03025f2168856c95ef8fc",
+    "length": 69,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "019a7b9aae534e5708c24c0b5fac7e7f97af66c3",
+    "length": 146,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "017194e36c592855ec385bbbb856ae9c94cef725",
+    "length": 64,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "010b55dde5ba323015e0673553d5747de8887a9e",
+    "length": 332,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01544a07eb00f2143d38f541e14b40a212e787ac",
+    "length": 478,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0167cc45bf0414fb2cfc3cfc583b9be1884b401e",
+    "length": 180,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01c740a00d48b638cc0628f350fc3c4e7c1fa73e",
+    "length": 45,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f2c6b2d75bc4268e35a6d2b602b902f949bba8",
+    "length": 30,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f13b56d4c2477471bf73a5d82acc5deff906f1",
+    "length": 26,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0135f4dcbc400c8a036e413e85da2e2ad33428e9",
+    "length": 299,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01461cddf6b8b20514329bb305ac72512bf56c79",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x32"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "015d683f1ee2b904e5c8365c5f9809e3b94fd902",
+    "length": 317,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f28f9cfaa4168b4f96deed9820c2824eb2579c",
+    "length": 123,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0151f99014e467354fd5757df8885958c5b02a64",
+    "length": 917,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "012ca9e1dc5b3b7877bb9d34bc9534bc18c9f1bb",
+    "length": 32,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01bb026cbf277233ca93972b4832c4906fb8796d",
+    "length": 928,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x93"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b0d26c1023ea4fe630e6b8b9c3513b92d767e3",
+    "length": 512,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ef62c597ce0fad00cc3be1bdf0b315430b3fd3",
+    "length": 205,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "010f8c267ec097af93422b3292449e07f70d046a",
+    "length": 127,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01175364ac728468f87b44560827864e56ae07a7",
+    "length": 1059,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b39b9ca6b37ae6bac686adc0b4d91875542135",
+    "length": 54,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ccb4b54c89ee85761a79ba11bb4e4ec4aa98b4",
+    "length": 316,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "017c44c70a83cb2964ef6134b7c9a0703e9b30b8",
+    "length": 1214,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "013d4dbbf6e75c1387a2c0b0905da5dead5a6f50",
+    "length": 684,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "013395b6313dda5cc474dba9e24d3b7b68fb37a9",
+    "length": 238,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01187bcc37ed2a61ea85ac9953342765cda9c2d4",
+    "length": 201,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0147109124becafd7f4fc57ffd482488773a92f7",
+    "length": 300,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x4f"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01639e84e238ebbd90dc136dacb16c3da0994dbf",
+    "length": 224,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "017a82aa57d0936c446456554654de2bab2aab3b",
+    "length": 244,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0122699ce8a1f5d23c428904583eb7a7b3804410",
+    "length": 176,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01567ca1db8b2fdb757bb73bbe0b9b19123e7b43",
+    "length": 147,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e0cf3815078698c90b3b9dc885fb5bcd5c1e47",
+    "length": 388,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b4b9e9836a3b05d552101867dfea65c304b226",
+    "length": 64,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "018896537f75499c2d07b80218a71c846de2fdea",
+    "length": 842,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01c7fb3cd50278406fbeef34a8e478239be536f2",
+    "length": 242,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014e105a9ed6f154e7a96e333bc3198a6fa10013",
+    "length": 32,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xa9"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0176424e512408c6a885bccb0489d3651c8c670e",
+    "length": 51,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014633d1f5fbc4b8e71834c5b78c68961be35bc6",
+    "length": 146,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01cb73d1ced9150b5312c2c0648fe9cbae7c7ccb",
+    "length": 42,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0108a738a24e72242f60ef33718d13a33ebea520",
+    "length": 355,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014a772bfb71d361164026b2f491a51d36a5e72a",
+    "length": 219,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "012008721c4c7e726332f9c97f9e3c9fbcf0dd24",
+    "length": 88,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x32"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ddaaaaa6626c8a653027760f056a534b985dd8",
+    "length": 113,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f73d413e5fdfc4684fd9eaf65bc6c9376f7e58",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b7e4ec5ca034183cbcf9cc8faf38b26447db5d",
+    "length": 124,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0169d641eb32628151d7572e0bbe6c79dee0b1b5",
+    "length": 558,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "018ea5043a2262ffa4dc0df386e947b3bb79f0d2",
+    "length": 214,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01d2109127092fdead2010aed8be7b36d450e167",
+    "length": 758,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x20"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "015874d36e5449acad0635a39aaf4c7eb72c3d21",
+    "length": 204,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "010644f1f756f9c1c73b86244e4462b2cc368d21",
+    "length": 557,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01718aa1ad4835e91bb90dece61bafe6187ae567",
+    "length": 359,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "013de1732dd3076e5b53a3e762ce3634a94d1cae",
+    "length": 254,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0171aa7b7ba09e6da06afdce8aaab7dd1bedc067",
+    "length": 637,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01237d39f1a854fa007895bead4a9f0604a2c834",
+    "length": 136,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01afe70f2d5d0e89cc2e7afeeccdd93d75494b44",
+    "length": 505,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01c1bc4dac6ca7d3f09e7179b5bb5eed565a0714",
+    "length": 176,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "012f9496ea8111afc67b357ef16447f739e55e8d",
+    "length": 1128,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e2482ce38d0cbb883828a48829ec30f69d6c87",
+    "length": 253,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0166b63ad573c82b65aeb6072cd410cb3ad8182f",
+    "length": 828,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b87987b7382ddefd38a88ad37263eee4030312",
+    "length": 650,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e24842e7dce9b9b77492204692c3dd1980fdde",
+    "length": 85,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01352a21bc44e10e4d9d9c631a2990da18252106",
+    "length": 275,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "010d0a04524933ded2b973765f09be7db174aa3d",
+    "length": 89,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xb9"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b39242d5368631736b55b10071da8a42710059",
+    "length": 1069,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "015b2460f6d8392b3b8ada3cf2d39ea7b37715a3",
+    "length": 240,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014d3188b5e5a5a8f04248b98c77662bf478daa1",
+    "length": 308,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "018e74cd088411966df2de7a02f504ea09b49440",
+    "length": 332,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b673996f11d23c4ab1dac41dd323444c229432",
+    "length": 62,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01497f6408d2bfacb7d344",
+    "length": 11,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014a1323d435da697c79c5dee6976a0a45894808",
+    "length": 440,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x79"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "019224e292b63005eaf983945104ac620cea6847",
+    "length": 108,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01a5599444cc0c81d7da44161345e62bb7411436",
+    "length": 863,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e65e167e00210227a84d36c880f13dc1b82f9c",
+    "length": 76,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01a83b0754e3df154ad55a06e3530ff07523ec19",
+    "length": 292,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01051844ce020b5622d62a721ec75bab0ceb03ee",
+    "length": 42,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xd6"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01281a5241058fbe113dbe7be752906414ef9893",
+    "length": 271,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x3d"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01d0df2b3bb2020276640536f7a52da982be3e68",
+    "length": 57,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0121629cb5e062ebf5b38c29e2b3a4a0413fef00",
+    "length": 40,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0155ccb38898d41b973b74",
+    "length": 11,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0135d00f7d1bd17e205c3f74a133fde0da3c1d3e",
+    "length": 579,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014826da57d9b1527f811bd8596ea0331560dc7f",
+    "length": 42,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014b52251cee9a28402261aba606e73d38ef1577",
+    "length": 498,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ae1bf1f1e1cd6bb347e783e42a88f78ef495c7",
+    "length": 49,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x47"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01a1fc6c31dd1ee96f8e3eba71f8ddff73fcf1ff",
+    "length": 256,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01295b259c7344a0893658472e820c78cb403bec",
+    "length": 257,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "013dd1fdaafb778dd6b57bd757db68625df0d273",
+    "length": 108,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "011fbfaff3d2b1dddfd84eef3d372dd73df07270",
+    "length": 932,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01c0bd2b02c3a5940a6b906910e65c115453f00e",
+    "length": 563,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0199c5217b7a20776b31827184b328768c2a18d3",
+    "length": 134,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0130c952e216e4c329922a094cf33eccd90d7341",
+    "length": 749,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0193df8d26bf1d3f2fd6074c9f1a1bf0cbf1abbc",
+    "length": 92,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01c5b3fae619d6a90ed4d8c2c1e90496a68263b7",
+    "length": 247,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01673aa86d6c7128d2980bb7863a47b1a4c2fa44",
+    "length": 20,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "019e81e09d5ee9fff48e04afa41794e08d044804",
+    "length": 308,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "018424b735ed03e7b291915f9f73e1886091008f",
+    "length": 37,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "013a30d1b67f9238761588554ad23615a5825db5",
+    "length": 52,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01a2a9a2ca560a0a10dd0e441b4056426e75e038",
+    "length": 74,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "010c4c5860c2ea98530632e5a6210f4c5860c266",
+    "length": 26,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01218109eb6fe4d767c2588490823e05502f3413",
+    "length": 118,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01546ae55b4535c90864cc96ef0e7a370420ad82",
+    "length": 289,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "015dcd23d55b5c4942e3d8670961bbe451b749b6",
+    "length": 355,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01a5ddc80a482994883b9b7736d8adc1b7da595e",
+    "length": 952,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01d5f8778552b596c1f8d4037cdd087b94929442",
+    "length": 553,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "015a4e442499c94ab2439212a4c25b2ada61a793",
+    "length": 30,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01c9e69eba0f4682afbfff9ab335",
+    "length": 14,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01d0df2bbbb10202c08eacc0e6beb42555d0d707",
+    "length": 139,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01218012a59c7460db96b42055de52d50e3bddf6",
+    "length": 103,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "012af0028de8f1e405b4f2600249ef05c00bc30b",
+    "length": 147,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ceb8e232293caad9ba3f1099a4c42c3e79bbf2",
+    "length": 67,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01551013b1635d1d5cf9bd74e54f2bce7c9dd76e",
+    "length": 189,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xf9"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "013740ebe15cab793b7203698470c476cc5709dc",
+    "length": 56,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e18191e0bc07e77d766547e71d23e3bc5f40ef",
+    "length": 1136,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "019d76f7cdef27f7b7d9bc86e9463298f6f1f2d5",
+    "length": 121,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f59ea8dfef60709029440474a22510e59114bc",
+    "length": 1037,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e088590eacac7762aeff9f57d7d53aea1da640",
+    "length": 86,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01ba2f1f4d521395cb1a98a24dbb4ec1e7de86cf",
+    "length": 381,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0188ab3959838fbb7bd86c30f50c2a03d3dc37d3",
+    "length": 251,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0159e6fdd2c008603048c380c73b3b5a3f0dfcd0",
+    "length": 295,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0177926c7dd8d8806a0025a035f7c4928c2425f4",
+    "length": 64,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01fe86bca84a9456ffe4f7807883fe5d20ea8d11",
+    "length": 431,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0149c7bc415da4b9fd0c53f2530ece7071770216",
+    "length": 253,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01cf209bfb52e66c3f6a8a2e8eacc098cbf8222b",
+    "length": 180,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "012e054dd894b3197cd6667035808113a19f5d3e",
+    "length": 531,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xd6"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01aa680e04cc8ecd247981183359d81c08981d9b",
+    "length": 423,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0197aa5614925fd063e90558fcd37fbcfddfdffe",
+    "length": 819,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "018756cf14d447b0b790d258b13938b4f1b8911c",
+    "length": 94,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0126caa8886630c0187945296102b3308a775845",
+    "length": 224,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0134ce0a0ab3f4294515ebf40f853d5b3760d5d4",
+    "length": 864,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "016681e0aa48a5a4311348c1792b2cbdd26d9c80",
+    "length": 674,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0175bbbac175bea204aa1a338114a4b72e4738a4",
+    "length": 331,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01856b4911b6e141f669229d18ab2c8fef163227",
+    "length": 835,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0145d8ce0eaac6d46f1a8d99408a69d499f35eb2",
+    "length": 327,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "013889efd643290412d1ddfa25a19e71bbc52d69",
+    "length": 503,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f5332c5c02e9f251d3b2900a83b87209038590",
+    "length": 151,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "017b13219fd124fa4b7c8ec0d8405ed839c6dbf2",
+    "length": 138,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x7c"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "010c31d4aa8e05bb9940bf9361cc04526cf4ce04",
+    "length": 85,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "016f1510e5944a4ec3a8913d0432620229f8ebcc",
+    "length": 467,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xa8"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "014b5298897e05da4ab959ddb1a86e9137f46e67",
+    "length": 115,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01cc997984c56165981a0e44e8ee8c3ee8c409a4",
+    "length": 49,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01376f435ba908d361f82562a0a4dde71a414f7d",
+    "length": 483,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01edbe57708777f5b4ccc9045223fde16f0329c0",
+    "length": 40,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01f5a7f7fed783edaf3db87c747df93861af675a",
+    "length": 20,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "012be224ab1c612b7dd1ed14061b33ad8800329a",
+    "length": 381,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01a0609261143a1484a105db0504353014f6780c",
+    "length": 90,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "0189c686b2388013e392e3328c7fec67c031d3ca",
+    "length": 71,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01b70485cc160dbf169279e79470d65a975f689e",
+    "length": 168,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x92"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01e156cddf6cd4b970a5ba790749488c8c03ca99",
+    "length": 308,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (7)",
+    "hex_prefix": "01d79ac55f6c97cafff59dab77ffb7ff8b10d9",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (8)",
+    "hex_prefix": "0100000b0010001b0000540f00",
+    "length": 13,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 13"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (8)",
+    "hex_prefix": "0106003a008009090003001e0000a761",
+    "length": 16,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x03"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "018e6c721f004009092169720000",
+    "length": 14,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01000200fb954f3e72337bebff0b000000ffff03",
+    "length": 1102,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x33"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01aa407d775d263886628af882319665ea49ed38",
+    "length": 381,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "019cf771ccfc75ba20fa9d8b548f78a636a7e041",
+    "length": 43,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0140211889e84b354aee2cd273e67548c463a467",
+    "length": 734,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0188e38a3389547cadf4b6988b25b244a08836f4",
+    "length": 292,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01b86a4c553bc9c891dc21b510bb5925133ef246",
+    "length": 250,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01188f64da59f73ab14f6c658aa3c77c5dd73a4a",
+    "length": 223,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01d8611c6d34165b229d44dde50d4b85a9569757",
+    "length": 395,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000a506000011000000776f72642f656e646e",
+    "length": 206,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x6d"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01ba268e3ff18abb03b0f14d8f5129aa8d4c3ac4",
+    "length": 274,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01c7efaebf53ad52251d97f571c13cbc6d1b9fe8",
+    "length": 191,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01da53852e279f3f5decfc584b0bd04cf93b1106",
+    "length": 542,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000ab06000012000000776f72642f666f6f74",
+    "length": 136,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x6c"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0132b44b1ac353527a6f923074bc148ab9b192dc",
+    "length": 554,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "014dc2a6777db77b66d94352e124c08c27a4e90d",
+    "length": 442,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "015f17b85786efd2984874951ca06d1e83610e",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x48"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01a4275e8d6237c2b44cb19e84122758d338d01d",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "012f0e6e590aef4462a0a80378398a2de026e7ac",
+    "length": 585,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xa0"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "018e6e349f168bcbb57f510bf3288796f4fbc457",
+    "length": 801,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "018aaebe8158fee7e170ffe2d3f5c3f67883b979",
+    "length": 262,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01c9edb03f1f0f77cfdfbb3dfce1706e504b47ac",
+    "length": 189,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01dbfd7af21fa186fef2e3c3766e37e78f9086ff",
+    "length": 46,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "013b2cc1ef2089bbe3e1d385cf6b",
+    "length": 14,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01c3fcff83cf7df573318233717b91f4f5c79f21",
+    "length": 380,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0153cfdf74b8ae387746488dcbc154daf2f533b5",
+    "length": 111,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01089c178e589ba85c03a955407c1a548780b258",
+    "length": 331,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01929f13bc5f236e5abae68cf299f3c06865b887",
+    "length": 112,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0171c1701e3897b8df6b5c0c3cd6341eea8a3f07",
+    "length": 377,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01993c138cd919dc6a5a0b23ccf96611bdf3f9b1",
+    "length": 875,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "015a79500a8064be7e02b43297b7b580b9fd091a",
+    "length": 234,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01f654d021c57a6e4b42d55ed0a35567defb15aa",
+    "length": 116,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01d2058e4ea779bd1188e3953b2092a658fe",
+    "length": 18,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x88"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "015fdbd33b9ef909736d4e624854b6f3883222d6",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "019c02a82a9e1f8d460d3e3fd168cf23b0687ce3",
+    "length": 80,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x0d"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0144d89b04a43b4e81f79deffb88080f79f74cf4",
+    "length": 225,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "017f9f1907d7fe4999cee35388471ef44d814cde",
+    "length": 612,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01fc4dab493ce2cf55aa1de6ea858a67ae7088f9",
+    "length": 69,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01c9bcfb2cf768f8bea93c10bc73b91e46d2e4d3",
+    "length": 28,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0190c8fdb785f0ba26c4da73afb3a8a8b91e0552",
+    "length": 106,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0111767603a9dceb2cc1166ecd4af08177f503c9",
+    "length": 182,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "017181d7eb4bf746d03b3d481aa9c76e3947870a",
+    "length": 173,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01193c5b549d17766e41c106de2189e0c3f25ea9",
+    "length": 194,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01117235b5b9d48531f02da93dad2d16eeadd7be",
+    "length": 749,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010f928f99ebf00c8e7825d89f1982b07ee63a20",
+    "length": 203,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01a40b721da43ddf23c07de2ab1eca85fb622320",
+    "length": 222,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xc0"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "015279257f4c9d05fb338d17e47a425571ee4ca7",
+    "length": 1048,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01f8e9cf5e8e93e005ca8b384b77977af7569702",
+    "length": 216,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01065bfa008b7f98458768144e93b2203ff3939c",
+    "length": 1900,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01c26a99f3c383e6e77964f48e6f68e24f3ed015",
+    "length": 606,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "011e91f71f3ea2d76ead72fa22f25cf2cb721a26",
+    "length": 389,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01d30e35abadb8a44d6de34e92645fc8544992ef",
+    "length": 179,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x6d"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0134f510aa73ed6da03a95e43ad9d631dc8d41c2",
+    "length": 61,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "017be7b0b67d4ed3552d000916a5ceb09fcdcac0",
+    "length": 204,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "012f7fc412ff3f4ec65ff1ffde06bd0522162d4e",
+    "length": 78,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "019f174c29e8e4abde9135742a428430499e7fc5",
+    "length": 153,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x91"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01103c786f6893ac8d53ce5641d7ea2ddbabe4bf",
+    "length": 311,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01045824afb00cde32c1e05f6f1a3db1d594a219",
+    "length": 66,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "011023f815b6f2ef66df38e4e7237d29d731f87e",
+    "length": 229,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0138358eb1431da207dd9affc2ad39f13392f8d9",
+    "length": 75,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01ed3d12c37f17e0a8968e8e0c1ecffcb32f6f3e",
+    "length": 419,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0124952ba683e728d2689d1054ad84270ed6454a",
+    "length": 224,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01967f9e2d3e267e67f6e07b0395e3f36db752d4",
+    "length": 160,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01bcebea8a6a27cfbcbcc236b2b957f146faa72c",
+    "length": 219,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "011a50f3f1c5f2c1133535e2afe2837f08000000",
+    "length": 48,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010012000000776f72642f6e756d626572696e67",
+    "length": 111,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x64"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01f0cbaf3f2dbd8b47278cdcc07f7da95e2b9717",
+    "length": 661,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x06, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "014482880688045acd00fd4714a0aed19303e8c3",
+    "length": 426,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0192b37b9efeb783feb0af8e7ae44a147ff69c77",
+    "length": 381,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01620c3d23b97b6793b012aca75178bfb832cf1f",
+    "length": 78,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0xb0"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01158873dd700247ae8c1fd0616c2ed061a0c307",
+    "length": 22,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0108a0c34087cba078097418bf0211a6c35dbdaf",
+    "length": 206,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01824551b0280a16452500c1a2a8bdd0c0a22858",
+    "length": 516,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0182fae2082a5ea1254c502d53e9aa4af7962021",
+    "length": 986,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "017f9dfdf603df495c8d6bb75d2fe7eece99e548",
+    "length": 887,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01a30246058c0a18d56146c5fa1e35eb2b62dd43",
+    "length": 49,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x61"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01313a4c8c585f494d08cebe8ceddb1ab5882e10",
+    "length": 36,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01314a8c0262f48c88d1dbf9b7f66c100f3dc7f6",
+    "length": 65,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01637573746f6d586d6c2f5f72656c732f697465",
+    "length": 34,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100000000000000000000000000000000000000",
+    "length": 388,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0xc1"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01dd93a90e83817c181a50fd3de13b368da377b8",
+    "length": 86,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01000018002800637573746f6d586d6c2f697465",
+    "length": 1032,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x73"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000e0020000110008",
+    "length": 10,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x08"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01646f6350726f70732f636f72652e786d6c20a2",
+    "length": 21,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100000000000000000000000000000000000000",
+    "length": 654,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0xc1"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000ffff0300504b0304140006000800000021",
+    "length": 30,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x03"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01000013002800637573746f6d586d6c2f697465",
+    "length": 255,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x73"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000ffff0300504b0304140006000800000021",
+    "length": 26,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x03"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000dd09000014000000776f72642f77656253",
+    "length": 47,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x6d"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0112881a2aa1aad3a4ee435bbbbbe33860cdf6b3",
+    "length": 92,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0177fa0829c6179a976419822de2d8f3a5d0cc0f",
+    "length": 190,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x07, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01f43f79ec635ebb6d140e3506ef1c8213ffb4dd",
+    "length": 180,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01646f6350726f70732f6170702e786d6c20a204",
+    "length": 20,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100000000000000000000000000000000000000",
+    "length": 299,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0xc1"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01215570e11df2488c936ec802277288fef3e1c9",
+    "length": 28,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x02, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01ac935aade37494c41128a10ba976ebf8367f7b",
+    "length": 244,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x04, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0125bf1df41a7818f296cb8078f0ab0308af6de4",
+    "length": 215,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x05, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100149fff46a2",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100003108000013000000000000000000000000",
+    "length": 46,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x3c"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d00140006000800000021001e911ab7ef00",
+    "length": 57,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d00140006000800000021002dcfff854a",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100004e0600001c000000000000000000000000",
+    "length": 55,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x48"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d00140006000800000021002273d32e5bbe",
+    "length": 63,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d00140006000800000021006fb84db4060d",
+    "length": 62,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d001400060008000000210075eebf41f3",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000a506000011000000000000000000000000",
+    "length": 44,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x6d"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100037cbf256d02",
+    "length": 62,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d00140006000800000021001e76146ef4",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000ab06000012000000000000000000000000",
+    "length": 45,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x6c"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100a55e7d2d2406",
+    "length": 67,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100823f04f6431c",
+    "length": 63,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100196262bce715",
+    "length": 61,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100f54096c41911",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010012000000000000000000000000000315",
+    "length": 18,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x5b"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100776f72642f6e756d626572696e672e786d6c",
+    "length": 22,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100743f397ac200",
+    "length": 23,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100001e000000000000000000000000004c26",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x85"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100637573746f6d586d6c2f5f72656c732f6974",
+    "length": 34,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d0014000600080000002100f033be94e100",
+    "length": 23,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01000018000000000000000000000000005228",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x91"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100637573746f6d586d6c2f6974656d50726f70",
+    "length": 28,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d001400060008000000210094b2a5dd9d02",
+    "length": 42,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100776f72642f666f6e745461626c652e786d6c",
+    "length": 22,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d001400060008000000210048e25cee94",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000e002000011000000000000000000000000",
+    "length": 23,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x40"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100646f6350726f70732f636f72652e786d6c50",
+    "length": 21,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d00140006000800000021008dfa8951c400",
+    "length": 23,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100001300000000000000000000000000292f",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x44"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100637573746f6d586d6c2f6974656d312e786d",
+    "length": 23,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d001400060008000000210015b67b8dc1",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "010000dd09000014000000000000000000000000",
+    "length": 23,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0x6d"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100776f72642f77656253657474696e67732e78",
+    "length": 24,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "01022d00140006000800000021005e73f4490f02",
+    "length": 42,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_SERVICE_PART_DATA (9)",
+    "hex_prefix": "0100646f6350726f70732f6170702e786d6c504b",
+    "length": 36,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x03, ожидалось 0x00"
+  },
+  {
+    "source": "4. Передача обновлённого ПО (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (10)",
+    "hex_prefix": "0100000b0010001c0000b7100000060038004009",
+    "length": 29,
+    "valid_hcs": true,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": null,
+    "first_diff_offset": 3,
+    "first_diff_expected": "0b",
+    "first_diff Actual": "09"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_SR_TERM_IDENTITY (1)",
+    "hex_prefix": "0100000016383630383033303636343438333133",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x30"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (2)",
+    "hex_prefix": "0100000b0010000c00001318000006001b0040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_SR_VEHICLE_DATA (3)",
+    "hex_prefix": "0103190031443447503235423033383130383737",
+    "length": 21,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x32"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (4)",
+    "hex_prefix": "0100000b0010000d00005519000006001c0040",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_SR_RECORD_RESPONSE (6)",
+    "hex_prefix": "0100000b0010001a0000120e00000600390080",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_SR_COMMAND_DATA (7)",
+    "hex_prefix": "016734001e00400404331b005000000000000000",
+    "length": 43,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Неверный префикс заголовка: 0x01, ожидалось 0x00"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_SR_COMMAND_DATA (7)",
+    "hex_prefix": "0100000000000000000000021e020a000000bbbd",
+    "length": 20,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Ошибка контрольной суммы заголовка: 0x00, ожидалось 0xc1"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "EGTS_PT_RESPONSE (8)",
+    "hex_prefix": "0100000b0010001b0000540f000006003a0080",
+    "length": 19,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 29, имеется 19"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "CT_COMCONF (9)",
+    "hex_prefix": "0100000b0024001c00002c0f00001a003b008004",
+    "length": 38,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "Недостаточно данных: требуется 49, имеется 38"
+  },
+  {
+    "source": "5. Передача настроек для УСВ (OK).xlsx",
+    "sheet": "CT_COMCONF (9)",
+    "hex_prefix": "010000000000000000994d",
+    "length": 11,
+    "valid_hcs": false,
+    "valid_sfrcs": false,
+    "roundtrip_ok": false,
+    "error": "UnsupportedPacketTypeError: Неподдерживаемый тип пакета: 0x99"
+  }
+]
