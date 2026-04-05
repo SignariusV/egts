@@ -32,6 +32,8 @@ class EgtsServer:
         self._writer: Optional[asyncio.StreamWriter] = None
         self._connected = False
         self._buffer = bytearray()
+        # Блокировка для потокобезопасного доступа к writer (#4)
+        self._write_lock = asyncio.Lock()
         # Callback для CLI — уведомление о входящих пакетах
         self._on_packet: Optional[Callable] = None
 
@@ -54,14 +56,15 @@ class EgtsServer:
 
     async def stop(self):
         """Остановить сервер."""
-        if self._writer:
-            self._writer.close()
-            try:
-                await asyncio.wait_for(self._writer.wait_closed(), timeout=3.0)
-            except (Exception, asyncio.TimeoutError):
-                pass
-            self._writer = None
-        self._connected = False
+        async with self._write_lock:
+            if self._writer:
+                self._writer.close()
+                try:
+                    await asyncio.wait_for(self._writer.wait_closed(), timeout=3.0)
+                except (Exception, asyncio.TimeoutError):
+                    pass
+                self._writer = None
+            self._connected = False
         if self._server:
             self._server.close()
             try:
@@ -83,19 +86,22 @@ class EgtsServer:
         Returns:
             True если отправлено, False если нет подключения.
         """
-        if not self._connected or not self._writer:
-            logger.warning("Нет подключения УСВ — пакет не отправлен")
-            return False
+        async with self._write_lock:  # (#4) блокировка writer
+            if not self._connected or not self._writer:
+                logger.warning("Нет подключения УСВ — пакет не отправлен")
+                return False
+            writer = self._writer
 
         try:
-            self._writer.write(data)
-            await self._writer.drain()
+            writer.write(data)
+            await asyncio.wait_for(writer.drain(), timeout=5.0)  # (#3) таймаут
             logger.info(f"Отправлен пакет: {len(data)} байт")
             return True
-        except Exception as e:
+        except (Exception, asyncio.TimeoutError) as e:
             logger.error(f"Ошибка отправки: {e}")
-            self._connected = False
-            self._writer = None
+            async with self._write_lock:
+                self._connected = False
+                self._writer = None
             return False
 
     async def _handle_client(
@@ -104,19 +110,20 @@ class EgtsServer:
         writer: asyncio.StreamWriter,
     ):
         """Обработка подключения УСВ."""
-        # Закрыть предыдущее подключение (#2 Suggestion)
-        if self._writer is not None:
-            self._writer.close()
-            try:
-                await asyncio.wait_for(self._writer.wait_closed(), timeout=2.0)
-            except (Exception, asyncio.TimeoutError):
-                pass
+        # Закрыть предыдущее подключение (#4)
+        async with self._write_lock:
+            if self._writer is not None:
+                self._writer.close()
+                try:
+                    await asyncio.wait_for(self._writer.wait_closed(), timeout=2.0)
+                except (Exception, asyncio.TimeoutError):
+                    pass
 
-        addr = writer.get_extra_info("peername")
-        logger.info(f"Подключение УСВ: {addr}")
-        self._connected = True
-        self._writer = writer
-        self._buffer = bytearray()
+            addr = writer.get_extra_info("peername")
+            logger.info(f"Подключение УСВ: {addr}")
+            self._connected = True
+            self._writer = writer
+            self._buffer = bytearray()
 
         try:
             while True:
@@ -125,14 +132,16 @@ class EgtsServer:
                     logger.info("УСВ отключился")
                     break
 
-                self._buffer.extend(chunk)
-
-                # Защита от переполнения буфера (#9)
-                if len(self._buffer) > _MAX_BUFFER_SIZE:
+                # (#7) Проверка размера входящих данных
+                if len(self._buffer) + len(chunk) > _MAX_BUFFER_SIZE:
                     logger.warning(
-                        f"Буфер превысил {_MAX_BUFFER_SIZE} байт — сброс"
+                        f"Превышен лимит буфера — сброс {len(self._buffer)} байт"
                     )
-                    self._buffer = bytearray()
+                    # (#5) Сохраняем последние байты для восстановления
+                    keep = chunk[-min(len(chunk), MAX_PACKET_SIZE):]
+                    self._buffer = bytearray(keep)
+                else:
+                    self._buffer.extend(chunk)
 
                 await self._process_buffer()
 
@@ -141,13 +150,14 @@ class EgtsServer:
         except Exception as e:
             logger.error(f"Ошибка обработки: {e}")
         finally:
-            self._connected = False
-            self._writer = None
-            writer.close()
-            try:
-                await writer.wait_closed()
-            except Exception:
-                pass
+            async with self._write_lock:
+                self._connected = False
+                self._writer = None
+                writer.close()
+                try:
+                    await writer.wait_closed()
+                except Exception:
+                    pass
 
     async def _process_buffer(self):
         """Обработать накопленные данные из буфера."""
@@ -156,11 +166,10 @@ class EgtsServer:
                 raw_bytes = bytes(self._buffer)
                 packet = EgtsPacket.unpack(raw_bytes)
 
-                # Размер пакета считаем напрямую из распакованных данных (#3)
-                # Заголовок: PRV(1)+SKID(1)+PRF(1)+HL(1)+HE(1)+FDL(2)+PID(2)+PT(1) = 10
-                # + PRA(2)+RCA(2)+TTL(1) если RTE
-                # + HCS(1) всегда
-                # + SFRD(fd) + SFRCS(2) если SFRD > 0
+                # (#3) EgtsPacket.unpack() уже проверяет HCS и SFRCS.
+                # Если мы здесь — пакет валиден.
+
+                # Размер пакета: (#6) считаем корректно
                 hl = 10
                 if packet.rte:
                     hl += 5  # PRA+RCA+TTL
@@ -168,6 +177,14 @@ class EgtsServer:
                 packet_size = hl + len(packet.sfrd)
                 if len(packet.sfrd) > 0:
                     packet_size += 2  # SFRCS
+
+                # (#6) Проверка что packet_size не превышает буфер
+                if packet_size > len(self._buffer):
+                    logger.debug(
+                        f"Packet size {packet_size} > buffer {len(self._buffer)} — "
+                        "неполные данные"
+                    )
+                    break
 
                 timestamp = datetime.now()
                 formatted = format_packet(packet, timestamp)
@@ -191,13 +208,7 @@ class EgtsServer:
                         reply = generate_response(packet, record.rn, record.sst)
                         if reply:
                             logger.info(format_sent_response(reply))
-                            if not self._connected or not self._writer:
-                                logger.warning(
-                                    "Подключение потеряно — ответ не отправлен"
-                                )
-                            else:
-                                self._writer.write(reply)
-                                await self._writer.drain()
+                            await self._send_auto_reply(reply)
 
                     except Exception as e:
                         logger.debug(f"Не удалось разобрать запись: {e}")
@@ -207,11 +218,43 @@ class EgtsServer:
                 self._buffer = self._buffer[packet_size:]
 
             except Exception as e:
-                # Не удалось распарсить — ищем маркер начала пакета (PRV=0x01)
-                if len(self._buffer) > 1:
-                    logger.debug(
-                        f"Пропуск байта (ошибка парсинга): {e}"
-                    )
-                    self._buffer = self._buffer[1:]
-                else:
+                # (#1) Поиск маркера начала пакета (PRV=0x01)
+                try:
+                    pos = self._buffer.index(0x01)
+                    if pos > 0:
+                        logger.debug(
+                            f"Пропуск {pos} байт до маркера PRV=0x01"
+                        )
+                        self._buffer = self._buffer[pos:]
+                    else:
+                        # Маркер в начале, но парсинг всё равно не проходит
+                        # (#1) Полный сброс при невозможности восстановления
+                        logger.debug(
+                            f"Невозможно восстановить пакет: {e}"
+                        )
+                        self._buffer.clear()
+                        break
+                except ValueError:
+                    # Маркер 0x01 не найден — полный сброс
+                    logger.debug("Маркер PRV=0x01 не найден — сброс буфера")
+                    self._buffer.clear()
                     break
+
+    async def _send_auto_reply(self, reply: bytes):
+        """Отправить авто-ответ с блокировкой writer (#4, #8)."""
+        async with self._write_lock:
+            writer = self._writer
+            connected = self._connected
+
+        if not connected or not writer:
+            logger.warning("Подключение потеряно — авто-ответ не отправлен")
+            return
+
+        try:
+            writer.write(reply)
+            await asyncio.wait_for(writer.drain(), timeout=5.0)
+        except (Exception, asyncio.TimeoutError) as e:
+            logger.error(f"Ошибка отправки авто-ответа: {e}")
+            async with self._write_lock:
+                self._connected = False
+                self._writer = None

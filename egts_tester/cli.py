@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from cmd import Cmd
 from datetime import datetime
 from typing import Optional
@@ -317,6 +318,9 @@ class EgtsCli(Cmd):
             if not self._send_packet(packed):
                 print("  Отправка прервана!")
                 break
+
+            # (#12) Пауза между фрагментами для обработки УСВ
+            time.sleep(0.5)
 
             offset += chunk_size
 

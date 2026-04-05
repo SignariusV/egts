@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from datetime import datetime
 from typing import Optional
 
@@ -36,15 +37,17 @@ from egts.services.firmware import FirmwareService
 
 logger = logging.getLogger(__name__)
 
-# Счётчик номеров записей для ответов
+# Счётчик номеров записей для ответов (#10 thread-safe)
 _record_counter = 1
+_record_counter_lock = threading.Lock()
 
 
 def _next_rn() -> int:
     """Получить следующий номер записи."""
     global _record_counter
-    rn = _record_counter
-    _record_counter += 1
+    with _record_counter_lock:
+        rn = _record_counter
+        _record_counter += 1
     return rn
 
 
@@ -183,12 +186,14 @@ def _get_response_service(sst: int):
         ServiceType.EGTS_COMMANDS_SERVICE: CommandsService,
         ServiceType.EGTS_FIRMWARE_SERVICE: FirmwareService,
         ServiceType.EGTS_ECALL_SERVICE: EcallService,
-        ServiceType.EGTS_TELEDATA_SERVICE: AuthService,  # Теледанные без подзаписей — используем Auth
+        ServiceType.EGTS_TELEDATA_SERVICE: AuthService,  # Теледанные без подзаписей
     }
     try:
         return mapping[ServiceType(sst)]()
     except (ValueError, KeyError):
-        return AuthService()
+        # (#9) Неизвестный тип — не отправлять ответ
+        logger.debug(f"Неизвестный тип сервиса {sst} — ответ не сформирован")
+        return None
 
 
 def generate_response(packet: EgtsPacket, record_rn: int,
@@ -213,8 +218,11 @@ def generate_response(packet: EgtsPacket, record_rn: int,
     response = RecordResponse(crn=record_rn, rst=record_sst)
     result = ResultCodeSubrecord(result_code=ResultCode.EGTS_PC_OK)
 
-    # Используем сервис, соответствующий типу записи (#2)
+    # Используем сервис, соответствующий типу записи (#2, #9)
     service = _get_response_service(record_sst)
+    if service is None:
+        return None  # (#9) Неизвестный сервис — не отвечаем
+
     record = service.create_record([response, result], rn=rn)
     sfrd = record.pack()
 
