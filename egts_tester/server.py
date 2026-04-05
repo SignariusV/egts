@@ -7,7 +7,7 @@ import logging
 from datetime import datetime
 from typing import Optional, Callable
 
-from egts import EgtsPacket
+from egts import EgtsPacket, PacketType
 from egts.constants import MAX_PACKET_SIZE
 
 from egts_tester.handler import (
@@ -193,6 +193,10 @@ class EgtsServer:
                 # Callback для CLI
                 if self._on_packet:
                     self._on_packet(packet, timestamp)
+
+                # На Response-пакеты не отвечаем — в SFRD список подтверждений, не записи
+                if packet.pt == PacketType.EGTS_PT_RESPONSE:
+                    continue
 
                 # Ищем записи для авто-ответов
                 offset = 0
