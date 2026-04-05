@@ -336,16 +336,16 @@ class EgtsCli(Cmd):
     # Диспетчер команд send
     # =====================================================================
 
-    _SEND_SUBCOMMANDS = {
-        "accel":      ("accel",      lambda: self._cmd_accel()),
-        "track":      ("track",      lambda: self._cmd_track()),
-        "apn":        ("apn",        lambda: self._cmd_apn("")),
-        "server_addr":("server_addr", lambda: self._cmd_server_addr("")),
-        "unit_id":    ("unit_id",    lambda: self._cmd_unit_id("")),
-        "phone":      ("phone",      lambda: self._cmd_phone("")),
-        "auth":       ("auth",       lambda: self._cmd_auth()),
-        "firmware":   ("firmware",   lambda: None),  # обрабатывается отдельно
-        "response":   ("response",   lambda: self._cmd_response("")),
+    _SUBCMD_MAP = {
+        "accel":      "_cmd_accel",
+        "track":      "_cmd_track",
+        "apn":        "_cmd_apn",
+        "server_addr": "_cmd_server_addr",
+        "unit_id":    "_cmd_unit_id",
+        "phone":      "_cmd_phone",
+        "auth":       "_cmd_auth",
+        "firmware":   "_cmd_firmware",
+        "response":   "_cmd_response",
     }
 
     def do_send(self, arg):
@@ -359,23 +359,17 @@ class EgtsCli(Cmd):
         subcmd = parts[0].lower()
         subarg = parts[1] if len(parts) > 1 else ""
 
-        if subcmd == "firmware":
-            self._cmd_firmware(subarg)
-        elif subcmd == "apn":
-            self._cmd_apn(subarg)
-        elif subcmd == "server_addr":
-            self._cmd_server_addr(subarg)
-        elif subcmd == "unit_id":
-            self._cmd_unit_id(subarg)
-        elif subcmd == "phone":
-            self._cmd_phone(subarg)
-        elif subcmd == "response":
-            self._cmd_response(subarg)
-        elif subcmd in self._SEND_SUBCOMMANDS:
-            self._SEND_SUBCOMMANDS[subcmd][1]()
-        else:
+        method_name = self._SUBCMD_MAP.get(subcmd)
+        if method_name is None:
             print(f"Неизвестная подкоманда: send {subcmd}")
             print("Введите 'help' для списка команд")
+            return
+
+        method = getattr(self, method_name)
+        if subcmd in ("apn", "server_addr", "unit_id", "phone", "firmware", "response"):
+            method(subarg)
+        else:
+            method()
 
     # =====================================================================
     # Помощь
