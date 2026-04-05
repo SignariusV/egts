@@ -163,7 +163,7 @@ class EgtsCli(Cmd):
     # Команды: запросы данных
     # =====================================================================
 
-    def do_send_accel(self, _arg):
+    def _cmd_accel(self):
         """Запросить профиль ускорения (ADR=0x1401)."""
         print("\n>>> Запрос профиля ускорения...")
         self._make_command_with_adr(
@@ -173,7 +173,7 @@ class EgtsCli(Cmd):
             description="Запрос акселерометра",
         )
 
-    def do_send_track(self, _arg):
+    def _cmd_track(self):
         """Запросить траекторию движения (ADR=0x1501)."""
         print("\n>>> Запрос траектории движения...")
         self._make_command_with_adr(
@@ -183,46 +183,39 @@ class EgtsCli(Cmd):
             description="Запрос траектории",
         )
 
-    # =====================================================================
-    # Команды: установка параметров
-    # =====================================================================
-
-    def do_send_apn(self, arg):
-        """Установить APN: send_apn [internet]"""
+    def _cmd_apn(self, arg):
+        """Установить APN."""
         apn = arg.strip() or "internet"
         print(f"\n>>> Установка APN: {apn!r}")
-
         dt = pack_string(apn)
         self._make_command_with_adr(
             adr=ParameterCode.EGTS_GPRS_APN,
-            act=2,  # установка
+            act=2,
             ccd=0x0001,
             dt=dt,
             description=f"Установка APN: {apn!r}",
         )
 
-    def do_send_server_addr(self, arg):
-        """Установить адрес сервера: send_server_addr [200.20.2.171:9090]"""
+    def _cmd_server_addr(self, arg):
+        """Установить адрес сервера."""
         addr_val = arg.strip() or "200.20.2.171:9090"
         print(f"\n>>> Установка адреса сервера: {addr_val!r}")
-
         dt = pack_string(addr_val)
         self._make_command_with_adr(
-            adr=0x0402,  # SERVER_ADDRESS
+            adr=0x0402,
             act=2,
             ccd=0x0001,
             dt=dt,
             description=f"Установка адреса: {addr_val!r}",
         )
 
-    def do_send_unit_id(self, arg):
-        """Установить ID устройства: send_unit_id [1]"""
+    def _cmd_unit_id(self, arg):
+        """Установить ID устройства."""
         try:
             unit_id = int(arg.strip()) if arg.strip() else 1
         except ValueError:
             print("Ошибка: unit_id должен быть числом")
             return
-
         print(f"\n>>> Установка ID устройства: {unit_id}")
         dt = pack_uint(unit_id)
         self._make_command_with_adr(
@@ -233,11 +226,10 @@ class EgtsCli(Cmd):
             description=f"Установка UNIT_ID: {unit_id}",
         )
 
-    def do_send_phone(self, arg):
-        """Установить номер телефона: send_phone [+79418100000]"""
+    def _cmd_phone(self, arg):
+        """Установить номер телефона."""
         phone = arg.strip() or "+79418100000"
         print(f"\n>>> Установка номера телефона: {phone!r}")
-
         dt = pack_string(phone)
         self._make_command_with_adr(
             adr=ParameterCode.EGTS_USV_PHONE_NUMBER,
@@ -247,15 +239,10 @@ class EgtsCli(Cmd):
             description=f"Установка телефона: {phone!r}",
         )
 
-    # =====================================================================
-    # Команды: сервисные
-    # =====================================================================
-
-    def do_send_auth(self, _arg):
-        """Отправить пакет авторизации (имитация УСВ)."""
+    def _cmd_auth(self):
+        """Отправить авторизацию (имитация УСВ)."""
         if not self._check_connected():
             return
-
         print("\n>>> Отправка авторизации...")
         rn = self._counter.next()
         pid = self._counter.next()
@@ -279,16 +266,14 @@ class EgtsCli(Cmd):
         print(format_packet(packet, timestamp))
         self._send_packet(packed)
 
-    def do_send_firmware(self, arg):
-        """Отправить обновление ПО: send_firmware <путь_к_файлу>"""
+    def _cmd_firmware(self, arg):
+        """Отправить обновление ПО."""
         if not self._check_connected():
             return
-
         file_path = arg.strip()
         if not file_path:
-            print("Использование: send_firmware <путь_к_файлу>")
+            print("Использование: send firmware <путь_к_файлу>")
             return
-
         try:
             with open(file_path, "rb") as f:
                 fw_data = f.read()
@@ -300,7 +285,6 @@ class EgtsCli(Cmd):
             return
 
         print(f"\n>>> Отправка обновления ПО: {file_path} ({len(fw_data)} байт)")
-
         chunk_size = 65000
         offset = 0
         fragment_num = 0
@@ -334,39 +318,81 @@ class EgtsCli(Cmd):
 
         print(f">>> Отправлено фрагментов: {fragment_num}")
 
-    def do_send_response(self, arg):
-        """Отправить Response вручную: send_response [RN]"""
+    def _cmd_response(self, arg):
+        """Отправить Response."""
         try:
             rn = int(arg.strip()) if arg.strip() else 1
         except ValueError:
             print("Ошибка: RN должен быть числом")
             return
-
         print(f"\n>>> Отправка Response (RN={rn})...")
         pid = self._counter.next()
-
         resp = EgtsResponsePacket(rpid=rn, result_code=0)
         packed = resp.pack()
-
         if self._send_packet(packed):
             print(f"  Response отправлен: RPID={rn}, Result=OK")
+
+    # =====================================================================
+    # Диспетчер команд send
+    # =====================================================================
+
+    _SEND_SUBCOMMANDS = {
+        "accel":      ("accel",      lambda: self._cmd_accel()),
+        "track":      ("track",      lambda: self._cmd_track()),
+        "apn":        ("apn",        lambda: self._cmd_apn("")),
+        "server_addr":("server_addr", lambda: self._cmd_server_addr("")),
+        "unit_id":    ("unit_id",    lambda: self._cmd_unit_id("")),
+        "phone":      ("phone",      lambda: self._cmd_phone("")),
+        "auth":       ("auth",       lambda: self._cmd_auth()),
+        "firmware":   ("firmware",   lambda: None),  # обрабатывается отдельно
+        "response":   ("response",   lambda: self._cmd_response("")),
+    }
+
+    def do_send(self, arg):
+        """Отправить пакет: send <subcommand> [args]"""
+        parts = arg.strip().split(None, 1)
+        if not parts:
+            print("Использование: send <команда> [аргументы]")
+            print("Введите 'help' для списка команд")
+            return
+
+        subcmd = parts[0].lower()
+        subarg = parts[1] if len(parts) > 1 else ""
+
+        if subcmd == "firmware":
+            self._cmd_firmware(subarg)
+        elif subcmd == "apn":
+            self._cmd_apn(subarg)
+        elif subcmd == "server_addr":
+            self._cmd_server_addr(subarg)
+        elif subcmd == "unit_id":
+            self._cmd_unit_id(subarg)
+        elif subcmd == "phone":
+            self._cmd_phone(subarg)
+        elif subcmd == "response":
+            self._cmd_response(subarg)
+        elif subcmd in self._SEND_SUBCOMMANDS:
+            self._SEND_SUBCOMMANDS[subcmd][1]()
+        else:
+            print(f"Неизвестная подкоманда: send {subcmd}")
+            print("Введите 'help' для списка команд")
 
     # =====================================================================
     # Помощь
     # =====================================================================
 
     _COMMANDS_HELP = [
-        ("send accel",      "Запросить профиль ускорения"),
-        ("send track",      "Запросить траекторию движения"),
-        ("send apn [name]", "Установить APN (по умолч. internet)"),
+        ("send accel",            "Запросить профиль ускорения"),
+        ("send track",            "Запросить траекторию движения"),
+        ("send apn [name]",       "Установить APN (по умолч. internet)"),
         ("send server_addr [addr]", "Установить адрес сервера"),
-        ("send unit_id [id]", "Установить ID устройства"),
-        ("send phone [+7..]", "Установить номер телефона"),
-        ("send_auth",       "Отправить авторизацию (имитация УСВ)"),
-        ("send_firmware <file>", "Отправить обновление ПО"),
-        ("send_response [rn]", "Отправить Response вручную"),
-        ("status",          "Статус подключения"),
-        ("quit",            "Выйти"),
+        ("send unit_id [id]",     "Установить ID устройства"),
+        ("send phone [+7..]",     "Установить номер телефона"),
+        ("send auth",             "Отправить авторизацию (имитация УСВ)"),
+        ("send firmware <file>",  "Отправить обновление ПО"),
+        ("send response [rn]",    "Отправить Response вручную"),
+        ("status",                "Статус подключения"),
+        ("quit",                  "Выйти"),
     ]
 
     def do_help(self, _arg):
