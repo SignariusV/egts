@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import logging
-import sys
 import threading
 from typing import Optional
 
@@ -42,13 +41,10 @@ def setup_logging(log_file: Optional[str] = None):
         logging.info(f"Логирование в файл: {log_file}")
 
 
-def run_cli(server: EgtsServer):
+def run_cli(server: EgtsServer, loop: asyncio.AbstractEventLoop):
     """Запустить CLI в отдельном потоке."""
-    cli = EgtsCli(server)
+    cli = EgtsCli(server, loop=loop)
     cli.cmdloop()
-    # После выхода из CLI — останавливаем сервер
-    asyncio.get_event_loop().run_until_complete(server.stop())
-    sys.exit(0)
 
 
 async def run_server(server: EgtsServer):
@@ -86,20 +82,23 @@ def main():
 
     server = EgtsServer(host=args.host, port=args.port)
 
-    # CLI в отдельном потоке
-    cli_thread = threading.Thread(target=run_cli, args=(server,), daemon=True)
+    # Создаём loop в главном потоке
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+
+    # CLI в отдельном потоке — передаём loop
+    cli_thread = threading.Thread(target=run_cli, args=(server, loop), daemon=True)
     cli_thread.start()
 
     # Сервер в главном потоке asyncio
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
     try:
         loop.run_until_complete(run_server(server))
     except KeyboardInterrupt:
         logging.info("Получен сигнал прерывания — остановка")
-        loop.run_until_complete(server.stop())
     finally:
+        loop.run_until_complete(server.stop())
         loop.close()
+        logging.info("Завершено")
 
 
 if __name__ == "__main__":

@@ -59,9 +59,10 @@ class EgtsCli(Cmd):
     intro = "EGTS Тестер УСВ — введите 'help' для справки"
     prompt = "egts> "
 
-    def __init__(self, server):
+    def __init__(self, server, loop=None):
         super().__init__()
         self._server = server
+        self._loop = loop
 
     # =====================================================================
     # Команды отправки
@@ -85,7 +86,7 @@ class EgtsCli(Cmd):
             command_data=command_data,
             description="Запрос акселерометра",
         )
-        asyncio.get_event_loop().run_until_complete(
+        self._loop.run_until_complete(
             self._server.send_packet(packet)
         )
 
@@ -104,7 +105,7 @@ class EgtsCli(Cmd):
             command_data=command_data,
             description="Запрос траектории",
         )
-        asyncio.get_event_loop().run_until_complete(
+        self._loop.run_until_complete(
             self._server.send_packet(packet)
         )
 
@@ -126,7 +127,7 @@ class EgtsCli(Cmd):
             command_data=command_data,
             description=f"Установка APN: {apn!r}",
         )
-        asyncio.get_event_loop().run_until_complete(
+        self._loop.run_until_complete(
             self._server.send_packet(packet)
         )
 
@@ -148,7 +149,7 @@ class EgtsCli(Cmd):
             command_data=command_data,
             description=f"Установка адреса: {addr_val!r}",
         )
-        asyncio.get_event_loop().run_until_complete(
+        self._loop.run_until_complete(
             self._server.send_packet(packet)
         )
 
@@ -177,7 +178,7 @@ class EgtsCli(Cmd):
             command_data=command_data,
             description=f"Установка UNIT_ID: {unit_id}",
         )
-        asyncio.get_event_loop().run_until_complete(
+        self._loop.run_until_complete(
             self._server.send_packet(packet)
         )
 
@@ -199,7 +200,7 @@ class EgtsCli(Cmd):
             command_data=command_data,
             description=f"Установка телефона: {phone!r}",
         )
-        asyncio.get_event_loop().run_until_complete(
+        self._loop.run_until_complete(
             self._server.send_packet(packet)
         )
 
