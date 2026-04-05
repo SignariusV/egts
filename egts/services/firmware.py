@@ -139,27 +139,30 @@ class ServicePartData(EgtsSubrecord):
         return result
 
     def _unpack_fields(self, data: bytes, offset: int, srl: int) -> int:
+        data_start = offset
+
         self.id = unpack_ushort(data, offset)
         offset += 2
-        
+
         self.pn = unpack_ushort(data, offset)
         offset += 2
-        
+
         self.epq = unpack_ushort(data, offset)
         offset += 2
-        
+
         # ODH только для первой части
         if self.pn == 1:
             try:
                 self.odh = ObjectDataHeader.unpack(data[offset:])
                 offset += self.odh.size()
-            except Exception:
+            except (ValueError, IndexError):
                 self.odh = None
-        
-        # Все оставшиеся байты в SRL - это Object Data
-        self.od = data[offset:]
-        
-        return srl  # Возвращаем SRL как новое смещение (относительно начала subrecord data)
+
+        # Object Data — ограничен SRL
+        od_end = data_start + srl
+        self.od = data[offset:od_end]
+
+        return od_end
 
 
 @register_subrecord(ServiceType.EGTS_FIRMWARE_SERVICE, FirmwareSubrecordType.EGTS_SR_SERVICE_FULL_DATA)
@@ -182,17 +185,17 @@ class ServiceFullData(EgtsSubrecord):
         return result
 
     def _unpack_fields(self, data: bytes, offset: int, srl: int) -> int:
+        data_start = offset
+
         # ODH обязательный для этой подзаписи
-        try:
-            self.odh = ObjectDataHeader.unpack(data[offset:])
-            offset += self.odh.size()
-        except Exception:
-            self.odh = None
-        
-        # Все оставшиеся байты в SRL - это Object Data
-        self.od = data[offset:]
-        
-        return srl
+        self.odh = ObjectDataHeader.unpack(data[offset:])
+        offset += self.odh.size()
+
+        # Object Data — ограничен SRL
+        od_end = data_start + srl
+        self.od = data[offset:od_end]
+
+        return od_end
 
 
 class FirmwareService(EgtsService):

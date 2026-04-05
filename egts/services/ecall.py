@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import List, Optional
 
 from ..constants import ServiceType, EcallSubrecordType
+from ..exceptions import NotEnoughDataError
 from ..types import (
     pack_byte,
     unpack_byte,
@@ -165,7 +166,7 @@ class AccelDataSubrecord(EgtsSubrecord):
         self.ads = []
         for _ in range(self.sa):
             if len(data) < offset + 8:
-                break
+                raise NotEnoughDataError(offset + 8, len(data))
             ads_item = AccelDataStructure.unpack(data[offset:])
             self.ads.append(ads_item)
             offset += 8
@@ -192,14 +193,17 @@ class RawMsdDataSubrecord(EgtsSubrecord):
         return result
 
     def _unpack_fields(self, data: bytes, offset: int, srl: int) -> int:
+        data_start = offset
+
         self.fm = unpack_byte(data, offset)
         offset += 1
-        
-        # MSD - оставшиеся данные (макс. 116 байт)
-        msd_len = min(len(data) - offset, 116)
-        self.msd = data[offset:offset + msd_len]
-        
-        return offset
+
+        # MSD — ограничен SRL (1 байт FM уже прочитан)
+        msd_end = data_start + srl
+        msd_max_len = min(msd_end - offset, 116)
+        self.msd = data[offset:offset + max(0, msd_max_len)]
+
+        return msd_end
 
 
 @register_subrecord(ServiceType.EGTS_ECALL_SERVICE, EcallSubrecordType.EGTS_SR_TRACK_DATA)
@@ -259,7 +263,7 @@ class TrackDataSubrecord(EgtsSubrecord):
         self.tds = []
         for _ in range(self.sa):
             if len(data) < offset + tds_size:
-                break
+                raise NotEnoughDataError(offset + tds_size, len(data))
             tds_item = TrackDataStructure.unpack(
                 data[offset:offset + tds_size],
                 has_rtm=self.has_rtm,
@@ -267,8 +271,8 @@ class TrackDataSubrecord(EgtsSubrecord):
             )
             self.tds.append(tds_item)
             offset += tds_size
-        
-        return srl
+
+        return offset
 
 
 class EcallService(EgtsService):

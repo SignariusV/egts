@@ -16,6 +16,7 @@ from .types import (
     pack_byte,
     unpack_byte,
 )
+from .exceptions import InvalidValueError
 
 
 class TPMessageType(IntEnum):
@@ -77,6 +78,10 @@ class PhoneNumber:
         """
         # Убираем '+' и пробелы
         digits = self.number.replace("+", "").replace(" ", "")
+
+        # Валидация: только hex-символы
+        if not all(c in "0123456789ABCDEFabcdef" for c in digits):
+            raise InvalidValueError("phone_number", self.number, "цифры, '+' и пробелы")
         
         # Если номер нечётной длины, добавляем 'F' в конец
         if len(digits) % 2 != 0:
