@@ -166,22 +166,26 @@ class EgtsCli(Cmd):
     def _cmd_accel(self):
         """Запросить профиль ускорения (ADR=0x1401)."""
         print("\n>>> Запрос профиля ускорения...")
-        self._make_command_with_adr(
+        ok = self._make_command_with_adr(
             adr=ParameterCode.EGTS_REQ_ACCEL_DATA,
             act=1,  # запрос
             ccd=0x0001,
             description="Запрос акселерометра",
         )
+        if not ok:
+            print("Ошибка: пакет не отправлен")
 
     def _cmd_track(self):
         """Запросить траекторию движения (ADR=0x1501)."""
         print("\n>>> Запрос траектории движения...")
-        self._make_command_with_adr(
+        ok = self._make_command_with_adr(
             adr=ParameterCode.EGTS_REQ_TRACK_DATA,
             act=1,  # запрос
             ccd=0x0001,
             description="Запрос траектории",
         )
+        if not ok:
+            print("Ошибка: пакет не отправлен")
 
     def _cmd_apn(self, arg):
         """Установить APN."""

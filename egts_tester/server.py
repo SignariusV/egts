@@ -57,13 +57,17 @@ class EgtsServer:
         if self._writer:
             self._writer.close()
             try:
-                await self._writer.wait_closed()
-            except Exception:
+                await asyncio.wait_for(self._writer.wait_closed(), timeout=3.0)
+            except (Exception, asyncio.TimeoutError):
                 pass
             self._writer = None
         self._connected = False
         if self._server:
             self._server.close()
+            try:
+                await asyncio.wait_for(self._server.wait_closed(), timeout=3.0)
+            except (Exception, asyncio.TimeoutError):
+                pass
             logger.info("Сервер остановлен")
 
     def set_packet_callback(self, callback: Callable):
@@ -100,6 +104,14 @@ class EgtsServer:
         writer: asyncio.StreamWriter,
     ):
         """Обработка подключения УСВ."""
+        # Закрыть предыдущее подключение (#2 Suggestion)
+        if self._writer is not None:
+            self._writer.close()
+            try:
+                await asyncio.wait_for(self._writer.wait_closed(), timeout=2.0)
+            except (Exception, asyncio.TimeoutError):
+                pass
+
         addr = writer.get_extra_info("peername")
         logger.info(f"Подключение УСВ: {addr}")
         self._connected = True

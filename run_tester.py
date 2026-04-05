@@ -46,6 +46,8 @@ def run_cli(server: EgtsServer, loop: asyncio.AbstractEventLoop):
     """Запустить CLI в отдельном потоке."""
     cli = EgtsCli(server, loop=loop)
     cli.cmdloop()
+    # Сигнал серверу остановиться при выходе из CLI (#1 Critical)
+    asyncio.run_coroutine_threadsafe(server.stop(), loop)
 
 
 async def run_server(server: EgtsServer):
