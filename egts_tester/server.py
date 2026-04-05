@@ -1,0 +1,194 @@
+"""Asyncio TCP-сервер для приёма EGTS-пакетов от УСВ."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from datetime import datetime
+from typing import Optional, Callable
+
+from egts import EgtsPacket
+
+from egts_tester.handler import (
+    format_packet,
+    generate_response,
+    format_sent_response,
+)
+
+logger = logging.getLogger(__name__)
+
+
+class EgtsServer:
+    """EGTS TCP-сервер."""
+
+    def __init__(self, host: str = "0.0.0.0", port: int = 5001):
+        self._host = host
+        self._port = port
+        self._server: Optional[asyncio.AbstractServer] = None
+        self._writer: Optional[asyncio.StreamWriter] = None
+        self._connected = False
+        self._buffer = bytearray()
+        # Callback для CLI — уведомление о входящих пакетах
+        self._on_packet: Optional[Callable] = None
+
+    @property
+    def is_connected(self) -> bool:
+        return self._connected
+
+    async def start(self):
+        """Запустить сервер."""
+        self._server = await asyncio.start_server(
+            self._handle_client,
+            self._host,
+            self._port,
+        )
+        addr = self._server.sockets[0].getsockname()
+        logger.info(f"Сервер запущен на {addr[0]}:{addr[1]}")
+
+        async with self._server:
+            await self._server.serve_forever()
+
+    async def stop(self):
+        """Остановить сервер."""
+        if self._writer:
+            self._writer.close()
+            try:
+                await self._writer.wait_closed()
+            except Exception:
+                pass
+            self._writer = None
+        self._connected = False
+        if self._server:
+            self._server.close()
+            logger.info("Сервер остановлен")
+
+    def set_packet_callback(self, callback: Callable):
+        """Установить callback при получении пакета."""
+        self._on_packet = callback
+
+    async def send_packet(self, data: bytes) -> bool:
+        """Отправить пакет УСВ.
+
+        Args:
+            data: Байты EGTS-пакета.
+
+        Returns:
+            True если отправлено, False если нет подключения.
+        """
+        if not self._connected or not self._writer:
+            logger.warning("Нет подключения УСВ — пакет не отправлен")
+            return False
+
+        try:
+            self._writer.write(data)
+            await self._writer.drain()
+            logger.info(f"Отправлен пакет: {len(data)} байт")
+            return True
+        except Exception as e:
+            logger.error(f"Ошибка отправки: {e}")
+            self._connected = False
+            self._writer = None
+            return False
+
+    async def _handle_client(
+        self,
+        reader: asyncio.StreamReader,
+        writer: asyncio.StreamWriter,
+    ):
+        """Обработка подключения УСВ."""
+        addr = writer.get_extra_info("peername")
+        logger.info(f"Подключение УСВ: {addr}")
+        self._connected = True
+        self._writer = writer
+        self._buffer = bytearray()
+
+        try:
+            while True:
+                chunk = await reader.read(4096)
+                if not chunk:
+                    logger.info("УСВ отключился")
+                    break
+
+                self._buffer.extend(chunk)
+                await self._process_buffer()
+
+        except ConnectionResetError:
+            logger.warning("Сброс соединения УСВ")
+        except Exception as e:
+            logger.error(f"Ошибка обработки: {e}")
+        finally:
+            self._connected = False
+            self._writer = None
+            writer.close()
+            try:
+                await writer.wait_closed()
+            except Exception:
+                pass
+
+    async def _process_buffer(self):
+        """Обработать накопленные данные из буфера."""
+        while len(self._buffer) >= 10:  # Минимальный размер заголовка EGTS
+            try:
+                packet = EgtsPacket.unpack(bytes(self._buffer))
+                packet_size = self._calc_packet_size(packet, bytes(self._buffer))
+
+                timestamp = datetime.now()
+                formatted = format_packet(packet, timestamp)
+                logger.info(f"\n{formatted}")
+
+                # Callback для CLI
+                if self._on_packet:
+                    self._on_packet(packet, timestamp)
+
+                # Ищем записи для авто-ответов
+                offset = 0
+                while offset < len(packet.sfrd):
+                    if offset + 2 > len(packet.sfrd):
+                        break
+                    try:
+                        from egts import EgtsRecord
+                        record, new_offset = EgtsRecord.unpack(packet.sfrd, offset)
+                        offset = new_offset
+
+                        # Генерируем ответ
+                        reply = generate_response(packet, record.rn, record.sst)
+                        if reply:
+                            logger.info(format_sent_response(reply))
+                            if not self._connected or not self._writer:
+                                logger.warning("Подключение потеряно — ответ не отправлен")
+                            else:
+                                self._writer.write(reply)
+                                await self._writer.drain()
+
+                    except Exception as e:
+                        logger.debug(f"Не удалось разобрать запись: {e}")
+                        break
+
+                # Удаляем обработанный пакет из буфера
+                self._buffer = self._buffer[packet_size:]
+
+            except Exception as e:
+                # Не удалось распарсить — ищем маркер начала пакета (PRV=0x01)
+                if len(self._buffer) > 1:
+                    logger.debug(f"Пропуск байта (ошибка парсинга): {e}")
+                    self._buffer = self._buffer[1:]
+                else:
+                    break
+
+    @staticmethod
+    def _calc_packet_size(packet: EgtsPacket, raw: bytes) -> int:
+        """Рассчитать размер пакета в байтах из сырых данных."""
+        # PRV(1) + SKID(1) + PRF(1) + HL(1) + HE(1) + FDL(2) + PID(2) + PT(1) = 10
+        # + PRA(2) + RCA(2) + TTL(1) = 5 если RTE
+        # + HCS(1)
+        # + SFRD(FDL)
+        # + SFRCS(2) если FDL > 0
+        hl_offset = 3  # PRV + SKID + PRF
+        if len(raw) < hl_offset + 1:
+            return len(raw)
+        hl = raw[hl_offset]  # HL
+        fdl = len(packet.sfrd)
+        size = hl + fdl
+        if fdl > 0:
+            size += 2  # SFRCS
+        return size
