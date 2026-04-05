@@ -6,6 +6,8 @@
 - auth: Сервис авторизации (EGTS_AUTH_SERVICE)
 - commands: Сервис команд (EGTS_COMMANDS_SERVICE)
 - teledata: Сервис телематических данных (EGTS_TELEDATA_SERVICE)
+- firmware: Сервис обновления прошивки (EGTS_FIRMWARE_SERVICE)
+- ecall: Сервис экстренного вызова (EGTS_ECALL_SERVICE)
 """
 
 from egts.services.base import EgtsSubrecord, EgtsService, register_subrecord, get_subrecord_class
@@ -32,6 +34,20 @@ from egts.services.teledata import (
     TrackPoint,
     TrackDataSubrecord,
     RawMsdDataSubrecord,
+)
+from egts.services.firmware import (
+    FirmwareService,
+    ObjectDataHeader,
+    ServicePartData,
+    ServiceFullData,
+)
+from egts.services.ecall import (
+    EcallService,
+    AccelDataStructure,
+    TrackDataStructure,
+    AccelDataSubrecord as EcallAccelDataSubrecord,
+    RawMsdDataSubrecord as EcallRawMsdDataSubrecord,
+    TrackDataSubrecord as EcallTrackDataSubrecord,
 )
 
 __all__ = [
@@ -61,4 +77,16 @@ __all__ = [
     "TrackPoint",
     "TrackDataSubrecord",
     "RawMsdDataSubrecord",
+    # Firmware
+    "FirmwareService",
+    "ObjectDataHeader",
+    "ServicePartData",
+    "ServiceFullData",
+    # Ecall
+    "EcallService",
+    "AccelDataStructure",
+    "TrackDataStructure",
+    "EcallAccelDataSubrecord",
+    "EcallRawMsdDataSubrecord",
+    "EcallTrackDataSubrecord",
 ]

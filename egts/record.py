@@ -7,7 +7,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
 
 from .constants import RecordFlags
@@ -182,7 +182,6 @@ class EgtsRecord:
         offset += 1
 
         # RD
-        rd_length = record_end - offset
         rd = data[offset:record_end]
         offset = record_end
 

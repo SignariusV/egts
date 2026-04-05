@@ -26,6 +26,8 @@ from .constants import (
     CommandConfirmType,
     CommandCode,
     ParameterCode,
+    ObjectType,
+    ModuleType,
     FirmwareSubrecordType,
     EcallSubrecordType,
     Charset,
@@ -81,6 +83,8 @@ from .exceptions import (
 )
 from .record import EgtsRecord
 from .transport import EgtsPacket, EgtsResponsePacket, EgtsSignedAppdataPacket
+from .sms_pdu import SmsPdu, PhoneNumber, split_egts_packet_for_sms, combine_sms_parts_to_egts
+from .al_ack import AlAckMessage, AlAckResult
 from .types import (
     pack_byte,
     unpack_byte,
@@ -134,6 +138,8 @@ __all__ = [
     "CommandConfirmType",
     "CommandCode",
     "ParameterCode",
+    "ObjectType",
+    "ModuleType",
     "FirmwareSubrecordType",
     "EcallSubrecordType",
     "Charset",
@@ -170,6 +176,14 @@ __all__ = [
     "EgtsPacket",
     "EgtsResponsePacket",
     "EgtsSignedAppdataPacket",
+    # SMS PDU
+    "SmsPdu",
+    "PhoneNumber",
+    "split_egts_packet_for_sms",
+    "combine_sms_parts_to_egts",
+    # AL-ACK
+    "AlAckMessage",
+    "AlAckResult",
     # Record
     "EgtsRecord",
     # Exceptions

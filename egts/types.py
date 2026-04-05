@@ -12,7 +12,6 @@ from typing import Tuple
 
 from .constants import DEFAULT_ENCODING
 from .exceptions import (
-    InvalidValueError,
     InvalidStringLengthError,
     OutOfRangeError,
 )

@@ -17,7 +17,6 @@ from typing import Optional
 from .constants import (
     PRV,
     PRF,
-    MAX_PACKET_SIZE,
     MAX_SFRD_SIZE,
     PacketType,
     Priority,
@@ -31,7 +30,6 @@ from .exceptions import (
     DataChecksumError,
     PacketSizeError,
     NotEnoughDataError,
-    InvalidStructureError,
 )
 from .types import (
     pack_byte,
@@ -200,8 +198,8 @@ class EgtsPacket:
         if prf != PRF:
             raise InvalidPrefixError(PRF, prf)
 
-        # HL
-        hl = unpack_byte(data, offset)
+        # HL (проверяем что заголовок корректен)
+        unpack_byte(data, offset)  # hl
         offset += 1
 
         # HE
@@ -370,10 +368,15 @@ class EgtsSignedAppdataPacket:
     """
     Пакет с цифровой подписью.
 
-    ГОСТ 33465-2015, таблица 5.
+    ГОСТ 33465-2015, таблица 7.
+
+    SFRD структура:
+    - SIGL (USHORT) — длина подписи
+    - SIGD (BINARY) — данные подписи (0..512 байт)
+    - SDR 1..n — записи уровня поддержки услуг
 
     Attributes:
-        sign: Цифровая подпись.
+        sign: Цифровая подпись (SIGD).
         records: Записи уровня поддержки услуг.
     """
 
@@ -387,7 +390,8 @@ class EgtsSignedAppdataPacket:
         Returns:
             Байтовое представление пакета.
         """
-        sfrd = self.sign + self.records
+        # SIGL + SIGD + SDRs
+        sfrd = pack_ushort(len(self.sign)) + self.sign + self.records
 
         packet = EgtsPacket(
             pt=PacketType.EGTS_PT_SIGNED_APPDATA,
@@ -396,13 +400,12 @@ class EgtsSignedAppdataPacket:
         return packet.pack()
 
     @classmethod
-    def unpack(cls, data: bytes, sign_length: int) -> EgtsSignedAppdataPacket:
+    def unpack(cls, data: bytes) -> EgtsSignedAppdataPacket:
         """
         Распаковать пакет с цифровой подписью.
 
         Args:
             data: Байтовые данные пакета.
-            sign_length: Длина цифровой подписи.
 
         Returns:
             Распакованный пакет.
@@ -412,10 +415,17 @@ class EgtsSignedAppdataPacket:
             raise UnsupportedPacketTypeError(PacketType.EGTS_PT_SIGNED_APPDATA)
 
         sfrd = packet.sfrd
-        if len(sfrd) < sign_length:
-            raise NotEnoughDataError(sign_length, len(sfrd))
+        if len(sfrd) < 2:  # SIGL минимум
+            raise NotEnoughDataError(2, len(sfrd))
 
-        sign = sfrd[:sign_length]
-        records = sfrd[sign_length:]
+        sigl = unpack_ushort(sfrd, 0)
+        offset = 2
+
+        if len(sfrd) < offset + sigl:
+            raise NotEnoughDataError(offset + sigl, len(sfrd))
+
+        sign = sfrd[offset:offset + sigl]
+        offset += sigl
+        records = sfrd[offset:]
 
         return cls(sign=sign, records=records)

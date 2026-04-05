@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import ClassVar, Dict, List, Type, TYPE_CHECKING
+from typing import ClassVar, Dict, Type, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from egts.record import EgtsRecord
@@ -140,8 +140,7 @@ class EgtsSubrecord(ABC):
         if len(data) < offset + 4:  # SRT(2) + SRL(2)
             raise NotEnoughDataError(offset + 4, len(data))
 
-        srt = unpack_ushort(data, offset)
-        offset += 2
+        offset += 2  # skip SRT
         srl = unpack_ushort(data, offset)
         offset += 2
 

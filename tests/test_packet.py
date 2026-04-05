@@ -223,8 +223,8 @@ class TestEgtsSignedAppdataPacket:
         original_records = b"\x05\x06\x07"
         packet = EgtsSignedAppdataPacket(sign=original_sign, records=original_records)
         packed = packet.pack()
-        
-        unpacked = EgtsSignedAppdataPacket.unpack(packed, sign_length=16)
+
+        unpacked = EgtsSignedAppdataPacket.unpack(packed)
         assert unpacked.sign == original_sign
         assert unpacked.records == original_records
 

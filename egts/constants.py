@@ -340,6 +340,22 @@ class ParameterCode(IntEnum):
 # =============================================================================
 
 
+class ObjectType(IntEnum):
+    """
+    Тип сущности по содержанию (таблица 37).
+    """
+    OT_FIRMWARE = 0x00  # Данные внутреннего ПО
+    OT_CONFIG = 0x01    # Блок конфигурационных параметров
+
+
+class ModuleType(IntEnum):
+    """
+    Тип модуля (таблица 37).
+    """
+    MT_PERIPHERAL = 0x00  # Периферийное оборудование
+    MT_USV = 0x01         # УСВ
+
+
 class FirmwareSubrecordType(IntEnum):
     """
     Типы подзаписей сервиса EGTS_FIRMWARE_SERVICE.

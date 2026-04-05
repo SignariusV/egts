@@ -17,7 +17,6 @@ from egts.constants import (
     ServiceType,
     CommandSubrecordType,
     CommandType,
-    CommandConfirmType,
     Charset,
 )
 from egts.types import (
