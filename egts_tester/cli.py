@@ -56,6 +56,10 @@ class EgtsCli(Cmd):
     intro = "EGTS Тестер УСВ — введите 'help' для справки"
     prompt = "egts> "
 
+    def print_topics(self, header, cmds, cmdlen, colsep):
+        """Переопределить — не выводить стандартные заголовки Cmd."""
+        pass
+
     def __init__(self, server: "EgtsServer", loop: asyncio.AbstractEventLoop):
         super().__init__()
         self._server = server
@@ -348,8 +352,30 @@ class EgtsCli(Cmd):
             print(f"  Response отправлен: RPID={rn}, Result=OK")
 
     # =====================================================================
-    # Служебные команды
+    # Помощь
     # =====================================================================
+
+    _COMMANDS_HELP = [
+        ("send accel",      "Запросить профиль ускорения"),
+        ("send track",      "Запросить траекторию движения"),
+        ("send apn [name]", "Установить APN (по умолч. internet)"),
+        ("send server_addr [addr]", "Установить адрес сервера"),
+        ("send unit_id [id]", "Установить ID устройства"),
+        ("send phone [+7..]", "Установить номер телефона"),
+        ("send_auth",       "Отправить авторизацию (имитация УСВ)"),
+        ("send_firmware <file>", "Отправить обновление ПО"),
+        ("send_response [rn]", "Отправить Response вручную"),
+        ("status",          "Статус подключения"),
+        ("quit",            "Выйти"),
+    ]
+
+    def do_help(self, _arg):
+        """Показать список команд."""
+        print()
+        print("Команды:")
+        for cmd, desc in self._COMMANDS_HELP:
+            print(f"  {cmd:28s} {desc}")
+        print()
 
     def do_status(self, _arg):
         """Показать статус подключения."""
