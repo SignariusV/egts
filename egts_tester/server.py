@@ -8,6 +8,7 @@ from datetime import datetime
 from typing import Optional, Callable
 
 from egts import EgtsPacket
+from egts.constants import MAX_PACKET_SIZE
 
 from egts_tester.handler import (
     format_packet,
@@ -16,6 +17,9 @@ from egts_tester.handler import (
 )
 
 logger = logging.getLogger(__name__)
+
+# Максимальный размер буфера (2x максимальный пакет) — защита от утечки памяти
+_MAX_BUFFER_SIZE = MAX_PACKET_SIZE * 2
 
 
 class EgtsServer:
@@ -110,6 +114,14 @@ class EgtsServer:
                     break
 
                 self._buffer.extend(chunk)
+
+                # Защита от переполнения буфера (#9)
+                if len(self._buffer) > _MAX_BUFFER_SIZE:
+                    logger.warning(
+                        f"Буфер превысил {_MAX_BUFFER_SIZE} байт — сброс"
+                    )
+                    self._buffer = bytearray()
+
                 await self._process_buffer()
 
         except ConnectionResetError:
@@ -129,8 +141,21 @@ class EgtsServer:
         """Обработать накопленные данные из буфера."""
         while len(self._buffer) >= 10:  # Минимальный размер заголовка EGTS
             try:
-                packet = EgtsPacket.unpack(bytes(self._buffer))
-                packet_size = self._calc_packet_size(packet, bytes(self._buffer))
+                raw_bytes = bytes(self._buffer)
+                packet = EgtsPacket.unpack(raw_bytes)
+
+                # Размер пакета считаем напрямую из распакованных данных (#3)
+                # Заголовок: PRV(1)+SKID(1)+PRF(1)+HL(1)+HE(1)+FDL(2)+PID(2)+PT(1) = 10
+                # + PRA(2)+RCA(2)+TTL(1) если RTE
+                # + HCS(1) всегда
+                # + SFRD(fd) + SFRCS(2) если SFRD > 0
+                hl = 10
+                if packet.rte:
+                    hl += 5  # PRA+RCA+TTL
+                hl += 1  # HCS
+                packet_size = hl + len(packet.sfrd)
+                if len(packet.sfrd) > 0:
+                    packet_size += 2  # SFRCS
 
                 timestamp = datetime.now()
                 formatted = format_packet(packet, timestamp)
@@ -146,7 +171,7 @@ class EgtsServer:
                     if offset + 2 > len(packet.sfrd):
                         break
                     try:
-                        from egts import EgtsRecord
+                        from egts.record import EgtsRecord
                         record, new_offset = EgtsRecord.unpack(packet.sfrd, offset)
                         offset = new_offset
 
@@ -155,7 +180,9 @@ class EgtsServer:
                         if reply:
                             logger.info(format_sent_response(reply))
                             if not self._connected or not self._writer:
-                                logger.warning("Подключение потеряно — ответ не отправлен")
+                                logger.warning(
+                                    "Подключение потеряно — ответ не отправлен"
+                                )
                             else:
                                 self._writer.write(reply)
                                 await self._writer.drain()
@@ -170,25 +197,9 @@ class EgtsServer:
             except Exception as e:
                 # Не удалось распарсить — ищем маркер начала пакета (PRV=0x01)
                 if len(self._buffer) > 1:
-                    logger.debug(f"Пропуск байта (ошибка парсинга): {e}")
+                    logger.debug(
+                        f"Пропуск байта (ошибка парсинга): {e}"
+                    )
                     self._buffer = self._buffer[1:]
                 else:
                     break
-
-    @staticmethod
-    def _calc_packet_size(packet: EgtsPacket, raw: bytes) -> int:
-        """Рассчитать размер пакета в байтах из сырых данных."""
-        # PRV(1) + SKID(1) + PRF(1) + HL(1) + HE(1) + FDL(2) + PID(2) + PT(1) = 10
-        # + PRA(2) + RCA(2) + TTL(1) = 5 если RTE
-        # + HCS(1)
-        # + SFRD(FDL)
-        # + SFRCS(2) если FDL > 0
-        hl_offset = 3  # PRV + SKID + PRF
-        if len(raw) < hl_offset + 1:
-            return len(raw)
-        hl = raw[hl_offset]  # HL
-        fdl = len(packet.sfrd)
-        size = hl + fdl
-        if fdl > 0:
-            size += 2  # SFRCS
-        return size

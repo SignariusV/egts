@@ -4,17 +4,17 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import sys
 from cmd import Cmd
 from datetime import datetime
+from typing import Optional
 
-from egts import EgtsPacket, PacketType, EgtsRecord, RecordFlags
+from egts import EgtsPacket, PacketType
 from egts.constants import (
     ServiceType,
     CommandType,
     ParameterCode,
 )
-from egts.types import pack_ushort, pack_byte, pack_string
+from egts.types import pack_ushort, pack_byte, pack_string, pack_uint
 from egts.services.auth import (
     AuthService,
     TermIdentity,
@@ -28,29 +28,26 @@ from egts.services.firmware import (
     FirmwareService,
     ServicePartData,
 )
+from egts.transport import EgtsResponsePacket
 
-from egts_tester.handler import format_packet, format_sent_response
+from egts_tester.handler import format_packet
 
 logger = logging.getLogger(__name__)
 
-# Счётчик номеров пакетов/записей для отправки
-_send_counter = 100
+# Лимит ожидания ответа от сервера (секунды)
+_SEND_TIMEOUT = 5
 
 
-def _next_send_rn() -> int:
-    """Получить следующий номер записи для отправки."""
-    global _send_counter
-    rn = _send_counter
-    _send_counter += 1
-    return rn
+class PacketCounter:
+    """Счётчик номеров пакетов/записей для отправки."""
 
+    def __init__(self, start: int = 100):
+        self._counter = start
 
-def _next_send_pid() -> int:
-    """Получить следующий номер пакета для отправки."""
-    global _send_counter
-    pid = _send_counter
-    _send_counter += 1
-    return pid
+    def next(self) -> int:
+        rn = self._counter
+        self._counter += 1
+        return rn
 
 
 class EgtsCli(Cmd):
@@ -59,76 +56,145 @@ class EgtsCli(Cmd):
     intro = "EGTS Тестер УСВ — введите 'help' для справки"
     prompt = "egts> "
 
-    def __init__(self, server, loop=None):
+    def __init__(self, server: "EgtsServer", loop: asyncio.AbstractEventLoop):
         super().__init__()
         self._server = server
         self._loop = loop
+        self._counter = PacketCounter()
 
     # =====================================================================
-    # Команды отправки
+    # Helpers
+    # =====================================================================
+
+    def _check_connected(self) -> bool:
+        """Проверить подключение и вывести сообщение."""
+        if not self._server.is_connected:
+            print("Ошибка: нет подключения УСВ!")
+            return False
+        return True
+
+    def _send_packet(self, packet_bytes: bytes) -> bool:
+        """Безопасно отправить пакет из синхронного CLI.
+
+        Использует run_coroutine_threadsafe для корректной работы
+        с asyncio loop в другом потоке.
+        """
+        if not self._check_connected():
+            return False
+        future = asyncio.run_coroutine_threadsafe(
+            self._server.send_packet(packet_bytes),
+            self._loop,
+        )
+        try:
+            return future.result(timeout=_SEND_TIMEOUT)
+        except Exception as e:
+            print(f"Ошибка отправки: {e}")
+            return False
+
+    def _make_command_packet(
+        self, command_data: bytes, description: str,
+    ) -> Optional[bytes]:
+        """Создать пакет с командой.
+
+        Args:
+            command_data: Тело команды (CD) — ADR + SZ|ACT + CCD + DT.
+            description: Описание команды.
+
+        Returns:
+            Байты EGTS-пакета или None при ошибке.
+        """
+        rn = self._counter.next()
+        pid = self._counter.next()
+
+        cmd = CommandData(
+            ct=CommandType.CT_COM,
+            cct=0,
+            cid=pid,
+            sid=1,
+            command_data=command_data,
+        )
+
+        service = CommandsService()
+        record = service.create_record([cmd], rn=rn)
+        sfrd = record.pack()
+
+        packet = EgtsPacket(pid=pid, pt=PacketType.EGTS_PT_APPDATA, sfrd=sfrd)
+        packed = packet.pack()
+
+        print(f"  {description}")
+        print(f"  PID={pid}, RN={rn}, SFRD={len(sfrd)} байт")
+        return packed
+
+    def _make_command_with_adr(
+        self, adr: int, act: int, ccd: int, dt: bytes = b"",
+        description: Optional[str] = None,
+    ) -> bool:
+        """Создать и отправить команду с указанным ADR.
+
+        Args:
+            adr: Код параметра (из эталонных данных).
+            act: Тип действия (1=запрос, 2=установка).
+            ccd: Код подкоманды.
+            dt: Данные команды (опционально).
+            description: Описание (генерируется автоматически если None).
+
+        Returns:
+            True если отправлено.
+        """
+        command_data = pack_ushort(adr)
+        command_data += pack_byte((0 << 4) | act)  # SZ=0
+        command_data += pack_ushort(ccd)
+        if dt:
+            command_data += dt
+
+        if description is None:
+            description = f"Команда ADR=0x{adr:04X}, ACT={act}"
+
+        packed = self._make_command_packet(command_data, description)
+        if packed is None:
+            return False
+        return self._send_packet(packed)
+
+    # =====================================================================
+    # Команды: запросы данных
     # =====================================================================
 
     def do_send_accel(self, _arg):
-        """Запросить профиль ускорения (ADR=0x1401, запрос акселерометра)."""
+        """Запросить профиль ускорения (ADR=0x1401)."""
         print("\n>>> Запрос профиля ускорения...")
-        # Тело команды: ADR + SZ|ACT + CCD
-        adr = ParameterCode.EGTS_CRASH_RECORD_TIME  # 0x0251 — но для акселя 0x1401
-        # Реальный ADR для запроса акселя из эталонных данных:
-        adr = 0x1401
-        act = 1  # запрос
-        ccd = 0x0001
-
-        command_data = pack_ushort(adr)
-        command_data += pack_byte((0 << 4) | act)  # SZ=0, ACT=1
-        command_data += pack_ushort(ccd)
-
-        packet = self._make_command_packet(
-            command_data=command_data,
+        self._make_command_with_adr(
+            adr=ParameterCode.EGTS_REQ_ACCEL_DATA,
+            act=1,  # запрос
+            ccd=0x0001,
             description="Запрос акселерометра",
-        )
-        self._loop.run_until_complete(
-            self._server.send_packet(packet)
         )
 
     def do_send_track(self, _arg):
         """Запросить траекторию движения (ADR=0x1501)."""
         print("\n>>> Запрос траектории движения...")
-        adr = 0x1501
-        act = 1  # запрос
-        ccd = 0x0001
-
-        command_data = pack_ushort(adr)
-        command_data += pack_byte((0 << 4) | act)
-        command_data += pack_ushort(ccd)
-
-        packet = self._make_command_packet(
-            command_data=command_data,
+        self._make_command_with_adr(
+            adr=ParameterCode.EGTS_REQ_TRACK_DATA,
+            act=1,  # запрос
+            ccd=0x0001,
             description="Запрос траектории",
         )
-        self._loop.run_until_complete(
-            self._server.send_packet(packet)
-        )
+
+    # =====================================================================
+    # Команды: установка параметров
+    # =====================================================================
 
     def do_send_apn(self, arg):
         """Установить APN: send_apn [internet]"""
         apn = arg.strip() or "internet"
         print(f"\n>>> Установка APN: {apn!r}")
 
-        adr = ParameterCode.EGTS_GPRS_APN  # 0x0203
-        act = 2  # установка
-        ccd = 0x0001
-
-        command_data = pack_ushort(adr)
-        command_data += pack_byte((0 << 4) | act)
-        command_data += pack_ushort(ccd)
-        command_data += pack_string(apn)  # DT — строка с null-терминатором
-
-        packet = self._make_command_packet(
-            command_data=command_data,
+        dt = pack_string(apn)
+        self._make_command_with_adr(
+            adr=ParameterCode.EGTS_GPRS_APN,
+            act=2,  # установка
+            ccd=0x0001,
+            dt=dt,
             description=f"Установка APN: {apn!r}",
-        )
-        self._loop.run_until_complete(
-            self._server.send_packet(packet)
         )
 
     def do_send_server_addr(self, arg):
@@ -136,21 +202,13 @@ class EgtsCli(Cmd):
         addr_val = arg.strip() or "200.20.2.171:9090"
         print(f"\n>>> Установка адреса сервера: {addr_val!r}")
 
-        adr = 0x0402  # SERVER_ADDRESS
-        act = 2  # установка
-        ccd = 0x0001
-
-        command_data = pack_ushort(adr)
-        command_data += pack_byte((0 << 4) | act)
-        command_data += pack_ushort(ccd)
-        command_data += pack_string(addr_val)
-
-        packet = self._make_command_packet(
-            command_data=command_data,
+        dt = pack_string(addr_val)
+        self._make_command_with_adr(
+            adr=0x0402,  # SERVER_ADDRESS
+            act=2,
+            ccd=0x0001,
+            dt=dt,
             description=f"Установка адреса: {addr_val!r}",
-        )
-        self._loop.run_until_complete(
-            self._server.send_packet(packet)
         )
 
     def do_send_unit_id(self, arg):
@@ -162,24 +220,13 @@ class EgtsCli(Cmd):
             return
 
         print(f"\n>>> Установка ID устройства: {unit_id}")
-
-        adr = 0x0404  # UNIT_ID
-        act = 2  # установка
-        ccd = 0x0001
-
-        command_data = pack_ushort(adr)
-        command_data += pack_byte((0 << 4) | act)
-        command_data += pack_ushort(ccd)
-        # DT — UINT в little-endian
-        command_data += pack_ushort(unit_id & 0xFFFF)
-        command_data += pack_ushort((unit_id >> 16) & 0xFFFF)
-
-        packet = self._make_command_packet(
-            command_data=command_data,
+        dt = pack_uint(unit_id)
+        self._make_command_with_adr(
+            adr=ParameterCode.EGTS_UNIT_ID,
+            act=2,
+            ccd=0x0001,
+            dt=dt,
             description=f"Установка UNIT_ID: {unit_id}",
-        )
-        self._loop.run_until_complete(
-            self._server.send_packet(packet)
         )
 
     def do_send_phone(self, arg):
@@ -187,28 +234,27 @@ class EgtsCli(Cmd):
         phone = arg.strip() or "+79418100000"
         print(f"\n>>> Установка номера телефона: {phone!r}")
 
-        adr = 0x0D02  # Номер телефона
-        act = 2  # установка
-        ccd = 0x0001
-
-        command_data = pack_ushort(adr)
-        command_data += pack_byte((0 << 4) | act)
-        command_data += pack_ushort(ccd)
-        command_data += pack_string(phone)
-
-        packet = self._make_command_packet(
-            command_data=command_data,
+        dt = pack_string(phone)
+        self._make_command_with_adr(
+            adr=ParameterCode.EGTS_USV_PHONE_NUMBER,
+            act=2,
+            ccd=0x0001,
+            dt=dt,
             description=f"Установка телефона: {phone!r}",
         )
-        self._loop.run_until_complete(
-            self._server.send_packet(packet)
-        )
+
+    # =====================================================================
+    # Команды: сервисные
+    # =====================================================================
 
     def do_send_auth(self, _arg):
         """Отправить пакет авторизации (имитация УСВ)."""
+        if not self._check_connected():
+            return
+
         print("\n>>> Отправка авторизации...")
-        rn = _next_send_rn()
-        pid = _next_send_pid()
+        rn = self._counter.next()
+        pid = self._counter.next()
 
         term_id = TermIdentity(
             tid=12345678,
@@ -225,14 +271,15 @@ class EgtsCli(Cmd):
         packet = EgtsPacket(pid=pid, pt=PacketType.EGTS_PT_APPDATA, sfrd=sfrd)
         packed = packet.pack()
 
-        asyncio.get_event_loop().run_until_complete(
-            self._server.send_packet(packed)
-        )
         timestamp = datetime.now()
         print(format_packet(packet, timestamp))
+        self._send_packet(packed)
 
     def do_send_firmware(self, arg):
         """Отправить обновление ПО: send_firmware <путь_к_файлу>"""
+        if not self._check_connected():
+            return
+
         file_path = arg.strip()
         if not file_path:
             print("Использование: send_firmware <путь_к_файлу>")
@@ -250,7 +297,6 @@ class EgtsCli(Cmd):
 
         print(f"\n>>> Отправка обновления ПО: {file_path} ({len(fw_data)} байт)")
 
-        # Фрагментируем данные (максимум ~65000 байт на SFRD)
         chunk_size = 65000
         offset = 0
         fragment_num = 0
@@ -258,8 +304,8 @@ class EgtsCli(Cmd):
 
         while offset < len(fw_data):
             chunk = fw_data[offset:offset + chunk_size]
-            rn = _next_send_rn()
-            pid = _next_send_pid()
+            rn = self._counter.next()
+            pid = self._counter.next()
             fragment_num += 1
 
             service = FirmwareService()
@@ -276,10 +322,7 @@ class EgtsCli(Cmd):
             packed = packet.pack()
 
             print(f"  Фрагмент {fragment_num}/{total_fragments}: {len(chunk)} байт")
-            success = asyncio.get_event_loop().run_until_complete(
-                self._server.send_packet(packed)
-            )
-            if not success:
+            if not self._send_packet(packed):
                 print("  Отправка прервана!")
                 break
 
@@ -296,17 +339,13 @@ class EgtsCli(Cmd):
             return
 
         print(f"\n>>> Отправка Response (RN={rn})...")
-        pid = _next_send_pid()
+        pid = self._counter.next()
 
-        # Пакет-подтверждение: PT=0, SFRD = RPID(2) + ResultCode(1)
-        from egts.transport import EgtsResponsePacket
         resp = EgtsResponsePacket(rpid=rn, result_code=0)
         packed = resp.pack()
 
-        asyncio.get_event_loop().run_until_complete(
-            self._server.send_packet(packed)
-        )
-        print(f"  Response отправлен: RPID={rn}, Result=OK")
+        if self._send_packet(packed):
+            print(f"  Response отправлен: RPID={rn}, Result=OK")
 
     # =====================================================================
     # Служебные команды
@@ -314,10 +353,11 @@ class EgtsCli(Cmd):
 
     def do_status(self, _arg):
         """Показать статус подключения."""
+        print()
         if self._server.is_connected:
-            print("\nПодключение: АКТИВНО")
+            print("Подключение: АКТИВНО")
         else:
-            print("\nПодключение: НЕТ — ожидание УСВ...")
+            print("Подключение: НЕТ — ожидание УСВ...")
 
     def do_quit(self, _arg):
         """Выйти из тестера."""
@@ -332,41 +372,3 @@ class EgtsCli(Cmd):
         """EOF = выход."""
         print()
         return True
-
-    # =====================================================================
-    # Внутренние методы
-    # =====================================================================
-
-    def _make_command_packet(self, command_data: bytes, description: str) -> bytes:
-        """Создать пакет с командой.
-
-        Args:
-            command_data: Тело команды (CD) — ADR + SZ|ACT + CCD + DT.
-            description: Описание команды (для логирования).
-
-        Returns:
-            Байты EGTS-пакета.
-        """
-        rn = _next_send_rn()
-        pid = _next_send_pid()
-
-        cmd = CommandData(
-            ct=CommandType.CT_COM,
-            cct=0,
-            cid=pid,
-            sid=1,
-            command_data=command_data,
-        )
-
-        service = CommandsService()
-        record = service.create_record([cmd], rn=rn)
-        sfrd = record.pack()
-
-        packet = EgtsPacket(pid=pid, pt=PacketType.EGTS_PT_APPDATA, sfrd=sfrd)
-        packed = packet.pack()
-
-        timestamp = datetime.now()
-        print(f"  {description}")
-        print(f"  PID={pid}, RN={rn}, SFRD={len(sfrd)} байт")
-
-        return packed

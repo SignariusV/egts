@@ -319,6 +319,13 @@ class ParameterCode(IntEnum):
     EGTS_GNSS_DATA_RATE = 0x0302
     EGTS_GNSS_MIN_ELEVATION = 0x0303
 
+    # Параметры УСВ (из эталонных данных Excel)
+    EGTS_USV_PHONE_NUMBER = 0x0D02
+
+    # Запросы данных (из эталонных данных Excel)
+    EGTS_REQ_ACCEL_DATA = 0x1401  # Запрос профиля ускорения
+    EGTS_REQ_TRACK_DATA = 0x1501  # Запрос траектории движения
+
     # Параметры устройства
     EGTS_UNIT_ID = 0x0404
     EGTS_UNIT_IMEI = 0x0405

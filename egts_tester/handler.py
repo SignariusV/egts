@@ -171,6 +171,26 @@ def _parse_subrecords(record: EgtsRecord) -> list:
 # Генерация авто-ответов
 # =============================================================================
 
+def _get_response_service(sst: int):
+    """Получить сервис для формирования ответа по типу сервиса записи."""
+    from egts.constants import ServiceType
+    from egts.services.firmware import FirmwareService
+    from egts.services.ecall import EcallService
+    from egts.services.commands import CommandsService
+
+    mapping = {
+        ServiceType.EGTS_AUTH_SERVICE: AuthService,
+        ServiceType.EGTS_COMMANDS_SERVICE: CommandsService,
+        ServiceType.EGTS_FIRMWARE_SERVICE: FirmwareService,
+        ServiceType.EGTS_ECALL_SERVICE: EcallService,
+        ServiceType.EGTS_TELEDATA_SERVICE: AuthService,  # Теледанные без подзаписей — используем Auth
+    }
+    try:
+        return mapping[ServiceType(sst)]()
+    except (ValueError, KeyError):
+        return AuthService()
+
+
 def generate_response(packet: EgtsPacket, record_rn: int,
                     record_sst: int) -> Optional[bytes]:
     """Сгенерировать авто-ответ на входящий пакет.
@@ -193,8 +213,9 @@ def generate_response(packet: EgtsPacket, record_rn: int,
     response = RecordResponse(crn=record_rn, rst=record_sst)
     result = ResultCodeSubrecord(result_code=ResultCode.EGTS_PC_OK)
 
-    auth_service = AuthService()
-    record = auth_service.create_record([response, result], rn=rn)
+    # Используем сервис, соответствующий типу записи (#2)
+    service = _get_response_service(record_sst)
+    record = service.create_record([response, result], rn=rn)
     sfrd = record.pack()
 
     reply = EgtsPacket(

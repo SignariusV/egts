@@ -12,6 +12,7 @@ import argparse
 import asyncio
 import logging
 import threading
+import sys
 from typing import Optional
 
 from egts_tester.server import EgtsServer
