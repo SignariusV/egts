@@ -29,6 +29,7 @@ from egts.types import (
     unpack_uint,
     pack_fixed_string,
     unpack_fixed_string,
+    pack_string,
 )
 from egts.services.base import EgtsSubrecord, EgtsService, register_subrecord
 
@@ -74,13 +75,13 @@ class TermIdentity(EgtsSubrecord):
     Attributes:
         tid: Идентификатор терминала.
         flags: Флаги наличия полей.
-        hdid: ID домашнего диспетчера (опц.).
+        hdid: ID домашнего диспетчера (опц., USHORT).
         imei: IMEI терминала (опц., 15 символов).
         imsi: IMSI SIM-карты (опц., 16 символов).
-        lngc: Код языка (опц.).
-        nid: ID сети (опц.).
+        lngc: Код языка (опц., STRING 3 + разделитель).
+        nid: ID сети (опц., BINARY 3 байта, MCC+MNC).
         bs: Размер буфера (опц.).
-        msisdn: Номер телефона (опц.).
+        msisdn: Номер телефона (опц., STRING 15 + разделитель).
     """
 
     tid: int = 0
@@ -88,53 +89,55 @@ class TermIdentity(EgtsSubrecord):
     hdid: Optional[int] = None
     imei: Optional[str] = None
     imsi: Optional[str] = None
-    lngc: Optional[int] = None
-    nid: Optional[int] = None
+    lngc: Optional[str] = None
+    nid: Optional[bytes] = None
     bs: Optional[int] = None
     msisdn: Optional[str] = None
 
     # Битовые флаги
-    FLAG_MSISDN = 0x01
-    FLAG_BS = 0x02
-    FLAG_NID = 0x04
-    FLAG_SSRA = 0x08
-    FLAG_LNGC = 0x10
-    FLAG_IMSI = 0x20
-    FLAG_IMEI = 0x40
-    FLAG_HDID = 0x80
+    FLAG_MSISDN = 0x01  # MNE
+    FLAG_BS = 0x02  # BSE
+    FLAG_NID = 0x04  # NIDE
+    FLAG_SSRA = 0x08  # SSRA
+    FLAG_LNGC = 0x10  # LNGCE
+    FLAG_IMSI = 0x20  # IMSIE
+    FLAG_IMEI = 0x40  # IMEIE
+    FLAG_HDID = 0x80  # HDIDE
 
     def _pack_fields(self) -> bytes:
         data = pack_uint(self.tid)
         data += pack_byte(self.flags)
 
         if self.flags & self.FLAG_HDID:
-            data += pack_uint(self.hdid if self.hdid is not None else 0)
+            data += pack_ushort(self.hdid if self.hdid is not None else 0)
         if self.flags & self.FLAG_IMEI:
             data += pack_fixed_string(self.imei or "", 15)
         if self.flags & self.FLAG_IMSI:
             data += pack_fixed_string(self.imsi or "", 16)
         if self.flags & self.FLAG_LNGC:
-            data += pack_byte(self.lngc if self.lngc is not None else 0)
+            data += pack_string(self.lngc or "")
         if self.flags & self.FLAG_NID:
-            data += pack_uint(self.nid if self.nid is not None else 0)
+            nid_val = self.nid if self.nid is not None else b"\x00\x00\x00"
+            data += nid_val[:3]
         if self.flags & self.FLAG_BS:
             data += pack_ushort(self.bs if self.bs is not None else 0)
         if self.flags & self.FLAG_MSISDN:
-            msisdn_bytes = (self.msisdn or "").encode("cp1251")
-            data += pack_byte(len(msisdn_bytes))
-            data += msisdn_bytes
+            data += pack_string(self.msisdn or "")
 
         return data
 
     def _unpack_fields(self, data: bytes, offset: int, length: int) -> int:
+        data_start = offset
+        end = data_start + length
+
         self.tid = unpack_uint(data, offset)
         offset += 4
         self.flags = unpack_byte(data, offset)
         offset += 1
 
         if self.flags & self.FLAG_HDID:
-            self.hdid = unpack_uint(data, offset)
-            offset += 4
+            self.hdid = unpack_ushort(data, offset)
+            offset += 2
         if self.flags & self.FLAG_IMEI:
             self.imei = unpack_fixed_string(data, offset, 15)
             offset += 15
@@ -142,19 +145,29 @@ class TermIdentity(EgtsSubrecord):
             self.imsi = unpack_fixed_string(data, offset, 16)
             offset += 16
         if self.flags & self.FLAG_LNGC:
-            self.lngc = unpack_byte(data, offset)
-            offset += 1
+            null_pos = data.find(b'\x00', offset, end)
+            if null_pos < 0:
+                self.lngc = ""
+                offset = end
+            else:
+                self.lngc = data[offset:null_pos].decode("cp1251")
+                offset = null_pos + 1
         if self.flags & self.FLAG_NID:
-            self.nid = unpack_uint(data, offset)
-            offset += 4
+            if offset + 3 <= end:
+                self.nid = data[offset:offset + 3]
+                offset += 3
         if self.flags & self.FLAG_BS:
-            self.bs = unpack_ushort(data, offset)
-            offset += 2
+            if offset + 2 <= end:
+                self.bs = unpack_ushort(data, offset)
+                offset += 2
         if self.flags & self.FLAG_MSISDN:
-            msisdn_len = unpack_byte(data, offset)
-            offset += 1
-            self.msisdn = data[offset:offset + msisdn_len].decode("cp1251")
-            offset += msisdn_len
+            null_pos = data.find(b'\x00', offset, end)
+            if null_pos < 0:
+                self.msisdn = ""
+                offset = end
+            else:
+                self.msisdn = data[offset:null_pos].decode("cp1251")
+                offset = null_pos + 1
 
         return offset
 
@@ -166,14 +179,14 @@ class ModuleData(EgtsSubrecord):
     Подзапись данных о модуле (Таблица 21 ГОСТ).
 
     Attributes:
-        mt: Тип модуля.
-        vid: ID вендора.
-        fwv: Версия прошивки.
-        swv: Версия ПО.
-        md: Дата производства.
+        mt: Тип модуля (SHORT, 1 байт со знаком).
+        vid: Код производителя.
+        fwv: Версия аппаратной части модуля.
+        swv: Версия программной части модуля.
+        md: Код модификации программной части модуля.
         st: Состояние модуля.
-        srn: Серийный номер.
-        dscr: Описание.
+        srn: Серийный номер модуля (опционально, STRING + разделитель).
+        dscr: Описание модуля (опционально, STRING + разделитель).
     """
 
     mt: int = 0
@@ -182,41 +195,57 @@ class ModuleData(EgtsSubrecord):
     swv: int = 0
     md: int = 0
     st: int = 0
-    srn: int = 0
+    srn: str = ""
     dscr: str = ""
 
     def _pack_fields(self) -> bytes:
         data = pack_byte(self.mt)
         data += pack_uint(self.vid)
-        data += pack_uint(self.fwv)
-        data += pack_uint(self.swv)
-        data += pack_uint(self.md)
+        data += pack_ushort(self.fwv)
+        data += pack_ushort(self.swv)
+        data += pack_byte(self.md)
         data += pack_byte(self.st)
-        data += pack_uint(self.srn)
-        dscr_bytes = self.dscr.encode("cp1251") if self.dscr else b""
-        data += pack_byte(len(dscr_bytes))
-        data += dscr_bytes
+        # SRN + разделитель (всегда передаётся, даже если пустая строка)
+        data += pack_string(self.srn)
+        # DSCR + разделитель (всегда передаётся)
+        data += pack_string(self.dscr)
         return data
 
     def _unpack_fields(self, data: bytes, offset: int, length: int) -> int:
+        data_start = offset
+        end = data_start + length
+
         self.mt = unpack_byte(data, offset)
         offset += 1
         self.vid = unpack_uint(data, offset)
         offset += 4
-        self.fwv = unpack_uint(data, offset)
-        offset += 4
-        self.swv = unpack_uint(data, offset)
-        offset += 4
-        self.md = unpack_uint(data, offset)
-        offset += 4
+        self.fwv = unpack_ushort(data, offset)
+        offset += 2
+        self.swv = unpack_ushort(data, offset)
+        offset += 2
+        self.md = unpack_byte(data, offset)
+        offset += 1
         self.st = unpack_byte(data, offset)
         offset += 1
-        self.srn = unpack_uint(data, offset)
-        offset += 4
-        dscr_len = unpack_byte(data, offset)
-        offset += 1
-        self.dscr = data[offset:offset + dscr_len].decode("cp1251")
-        offset += dscr_len
+
+        # SRN — STRING + разделитель
+        null_pos = data.find(b'\x00', offset, end)
+        if null_pos < 0:
+            self.srn = ""
+            offset = end
+        else:
+            self.srn = data[offset:null_pos].decode("cp1251")
+            offset = null_pos + 1
+
+        # DSCR — STRING + разделитель
+        null_pos = data.find(b'\x00', offset, end)
+        if null_pos < 0:
+            self.dscr = ""
+            offset = end
+        else:
+            self.dscr = data[offset:null_pos].decode("cp1251")
+            offset = null_pos + 1
+
         return offset
 
 
@@ -228,22 +257,27 @@ class VehicleData(EgtsSubrecord):
 
     Attributes:
         vin: VIN транспортного средства (17 символов).
-        vht: Тип транспортного средства (BYTE).
+        vht: Тип транспортного средства (UINT, битовые флаги).
+        vpst: Тип энергоносителя (UINT, битовые флаги).
     """
 
     vin: str = ""
     vht: int = 0
+    vpst: int = 0
 
     def _pack_fields(self) -> bytes:
         data = pack_fixed_string(self.vin, 17)
-        data += pack_byte(self.vht)
+        data += pack_uint(self.vht)
+        data += pack_uint(self.vpst)
         return data
 
     def _unpack_fields(self, data: bytes, offset: int, length: int) -> int:
         self.vin = unpack_fixed_string(data, offset, 17)
         offset += 17
-        self.vht = unpack_byte(data, offset)
-        offset += 1
+        self.vht = unpack_uint(data, offset)
+        offset += 4
+        self.vpst = unpack_uint(data, offset)
+        offset += 4
         return offset
 
 
@@ -254,23 +288,42 @@ class AuthParams(EgtsSubrecord):
     Подзапись параметров авторизации (Таблица 23 ГОСТ).
 
     Attributes:
-        acl: Число попыток авторизации.
-        ac: Код авторизации.
+        fv: Версия прошивки УСВ (основного модуля).
+        sv: Версия программного обеспечения УСВ.
+        md: Код модификации программной части модуля.
+        tl: Время жизни пакета (опционально).
     """
 
-    acl: int = 0
-    ac: int = 0
+    fv: int = 0
+    sv: int = 0
+    md: int = 0
+    tl: Optional[int] = None
 
     def _pack_fields(self) -> bytes:
-        data = pack_byte(self.acl)
-        data += pack_uint(self.ac)
+        data = pack_ushort(self.fv)
+        data += pack_ushort(self.sv)
+        data += pack_byte(self.md)
+        if self.tl is not None:
+            data += pack_ushort(self.tl)
         return data
 
     def _unpack_fields(self, data: bytes, offset: int, length: int) -> int:
-        self.acl = unpack_byte(data, offset)
+        data_start = offset
+        end = data_start + length
+
+        # FV (USHORT) + SV (USHORT) + MD (BYTE) = 5 байт обязательных
+        self.fv = unpack_ushort(data, offset)
+        offset += 2
+        self.sv = unpack_ushort(data, offset)
+        offset += 2
+        self.md = unpack_byte(data, offset)
         offset += 1
-        self.ac = unpack_uint(data, offset)
-        offset += 4
+
+        # TL опционально — если есть ещё минимум 2 байта в пределах подзаписи
+        if offset + 2 <= end:
+            self.tl = unpack_ushort(data, offset)
+            offset += 2
+
         return offset
 
 
@@ -281,17 +334,57 @@ class AuthInfo(EgtsSubrecord):
     Подзапись информации об авторизации (Таблица 24 ГОСТ).
 
     Attributes:
-        ai: Информация об авторизации (произвольные данные).
+        unm: Имя пользователя (строка + разделитель).
+        upsw: Пароль пользователя (строка + разделитель).
+        ss: Серийный номер сервера (опционально, строка + разделитель).
     """
 
-    ai: bytes = b""
+    unm: str = ""
+    upsw: str = ""
+    ss: Optional[str] = None
 
     def _pack_fields(self) -> bytes:
-        return self.ai
+        data = pack_string(self.unm)
+        data += pack_string(self.upsw)
+        if self.ss is not None:
+            data += pack_string(self.ss)
+        return data
 
     def _unpack_fields(self, data: bytes, offset: int, length: int) -> int:
-        self.ai = data[offset:offset + length]
-        return offset + length
+        data_start = offset
+        end = data_start + length
+
+        # UNM — STRING + разделитель
+        null_pos = data.find(b'\x00', offset, end)
+        if null_pos < 0:
+            self.unm = ""
+            offset = end
+        else:
+            self.unm = data[offset:null_pos].decode("cp1251")
+            offset = null_pos + 1
+
+        # UPSW — STRING + разделитель
+        null_pos = data.find(b'\x00', offset, end)
+        if null_pos < 0:
+            self.upsw = ""
+            offset = end
+        else:
+            self.upsw = data[offset:null_pos].decode("cp1251")
+            offset = null_pos + 1
+
+        # SS — опционально, STRING + разделитель
+        if offset < end:
+            null_pos = data.find(b'\x00', offset, end)
+            if null_pos < 0:
+                self.ss = data[offset:end].decode("cp1251", errors="replace")
+                offset = end
+            else:
+                self.ss = data[offset:null_pos].decode("cp1251")
+                offset = null_pos + 1
+        else:
+            self.ss = None
+
+        return offset
 
 
 @dataclass
@@ -303,17 +396,22 @@ class ServiceInfo(EgtsSubrecord):
     Attributes:
         st: Тип сервиса.
         ss: Состояние сервиса.
-        srvp: Параметры сервиса.
+        srvp: Параметры сервиса (1 байт):
+            бит 7 — SRVA (0=поддерживаемый, 1=запрашиваемый),
+            биты 0-1 — SRVRP (приоритет: 00=наивысший, 01=высокий, 10=средний, 11=низкий).
     """
 
     st: int = 0
     ss: ServiceState = ServiceState.EGTS_SST_IN_SERVICE
-    srvp: bytes = b""
+    srvp: int = 0
+
+    # Битовые флаги для SRVP
+    SRVA = 0x80  # Service Attribute: 0=поддерживаемый, 1=запрашиваемый
 
     def _pack_fields(self) -> bytes:
         data = pack_byte(self.st)
         data += pack_byte(self.ss)
-        data += self.srvp
+        data += pack_byte(self.srvp)
         return data
 
     def _unpack_fields(self, data: bytes, offset: int, length: int) -> int:
@@ -321,8 +419,9 @@ class ServiceInfo(EgtsSubrecord):
         offset += 1
         self.ss = ServiceState(unpack_byte(data, offset))
         offset += 1
-        self.srvp = data[offset:offset + length - 2]
-        return offset + (length - 2)
+        self.srvp = unpack_byte(data, offset)
+        offset += 1
+        return offset
 
 
 @dataclass

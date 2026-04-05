@@ -8,6 +8,10 @@
 - teledata: Сервис телематических данных (EGTS_TELEDATA_SERVICE)
 - firmware: Сервис обновления прошивки (EGTS_FIRMWARE_SERVICE)
 - ecall: Сервис экстренного вызова (EGTS_ECALL_SERVICE)
+
+Примечание: Подзаписи AccelData (тип 20), RawMsdData (тип 40)
+и TrackData (тип 62) принадлежат сервису EGTS_ECALL_SERVICE
+согласно таблице 40 ГОСТ 33465-2015 и находятся в модуле ecall.
 """
 
 from egts.services.base import EgtsSubrecord, EgtsService, register_subrecord, get_subrecord_class
@@ -27,14 +31,7 @@ from egts.services.commands import (
     CommandResponse,
     CommandData,
 )
-from egts.services.teledata import (
-    TeledataService,
-    AccelPoint,
-    AccelDataSubrecord,
-    TrackPoint,
-    TrackDataSubrecord,
-    RawMsdDataSubrecord,
-)
+from egts.services.teledata import TeledataService
 from egts.services.firmware import (
     FirmwareService,
     ObjectDataHeader,
@@ -45,9 +42,9 @@ from egts.services.ecall import (
     EcallService,
     AccelDataStructure,
     TrackDataStructure,
-    AccelDataSubrecord as EcallAccelDataSubrecord,
-    RawMsdDataSubrecord as EcallRawMsdDataSubrecord,
-    TrackDataSubrecord as EcallTrackDataSubrecord,
+    AccelDataSubrecord,
+    RawMsdDataSubrecord,
+    TrackDataSubrecord,
 )
 
 __all__ = [
@@ -72,11 +69,6 @@ __all__ = [
     "CommandData",
     # Teledata
     "TeledataService",
-    "AccelPoint",
-    "AccelDataSubrecord",
-    "TrackPoint",
-    "TrackDataSubrecord",
-    "RawMsdDataSubrecord",
     # Firmware
     "FirmwareService",
     "ObjectDataHeader",
@@ -86,7 +78,7 @@ __all__ = [
     "EcallService",
     "AccelDataStructure",
     "TrackDataStructure",
-    "EcallAccelDataSubrecord",
-    "EcallRawMsdDataSubrecord",
-    "EcallTrackDataSubrecord",
+    "AccelDataSubrecord",
+    "RawMsdDataSubrecord",
+    "TrackDataSubrecord",
 ]

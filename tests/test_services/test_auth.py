@@ -14,7 +14,6 @@ from egts.services.auth import (
     ResultCodeSubrecord,
 )
 from egts.constants import ServiceType, ServiceState
-from egts.record import EgtsRecord, RecordFlags
 
 
 class TestRecordResponse:
@@ -78,20 +77,20 @@ class TestTermIdentity:
             hdid=100,
             imei="354123456789012",
             imsi="2500123456789012",
-            lngc=1,
-            nid=500,
+            lngc="rus",
+            nid=b"\x02\x50\x01",  # MCC=0x0250 (250), MNC=0x01
             bs=1024,
-            msisdn="+79001234567",
+            msisdn="79001234567",
         )
         packed = sr.pack()
         unpacked, _ = TermIdentity.unpack(packed)
         assert unpacked.tid == 99999
         assert unpacked.imei == "354123456789012"
         assert unpacked.imsi == "2500123456789012"
-        assert unpacked.lngc == 1
-        assert unpacked.nid == 500
+        assert unpacked.lngc == "rus"
+        assert unpacked.nid == b"\x02\x50\x01"
         assert unpacked.bs == 1024
-        assert unpacked.msisdn == "+79001234567"
+        assert unpacked.msisdn == "79001234567"
 
 
 class TestModuleData:
@@ -104,9 +103,9 @@ class TestModuleData:
             vid=123,
             fwv=100,
             swv=200,
-            md=1609459200,
+            md=10,
             st=0,
-            srn=99999,
+            srn="SN12345",
             dscr="Test Module",
         )
         packed = sr.pack()
@@ -115,9 +114,9 @@ class TestModuleData:
         assert unpacked.vid == 123
         assert unpacked.fwv == 100
         assert unpacked.swv == 200
-        assert unpacked.md == 1609459200
+        assert unpacked.md == 10
         assert unpacked.st == 0
-        assert unpacked.srn == 99999
+        assert unpacked.srn == "SN12345"
         assert unpacked.dscr == "Test Module"
 
 
@@ -126,30 +125,43 @@ class TestVehicleData:
 
     def test_pack_unpack(self):
         """Тест round-trip."""
-        sr = VehicleData(vin="WVWZZZ3CZWE123456", vht=1)
+        sr = VehicleData(vin="WVWZZZ3CZWE123456", vht=1, vpst=0x01)
         packed = sr.pack()
         unpacked, _ = VehicleData.unpack(packed)
         assert unpacked.vin == "WVWZZZ3CZWE123456"
         assert unpacked.vht == 1
+        assert unpacked.vpst == 0x01
 
     def test_padded_vin(self):
         """Тест VIN дополняется нулями."""
-        sr = VehicleData(vin="SHORT", vht=0)
+        sr = VehicleData(vin="SHORT", vht=0, vpst=0)
         packed = sr.pack()
-        # SRT(2) + SRL(2) + VIN(17) + VHT(1) = 22
-        assert len(packed) == 22
+        # SRT(2) + SRL(2) + VIN(17) + VHT(4) + VPST(4) = 29
+        assert len(packed) == 29
 
 
 class TestAuthParams:
     """Тесты AuthParams."""
 
     def test_pack_unpack(self):
-        """Тест round-trip."""
-        sr = AuthParams(acl=3, ac=12345)
+        """Тест round-trip без TL."""
+        sr = AuthParams(fv=256, sv=512, md=10)
         packed = sr.pack()
         unpacked, _ = AuthParams.unpack(packed)
-        assert unpacked.acl == 3
-        assert unpacked.ac == 12345
+        assert unpacked.fv == 256
+        assert unpacked.sv == 512
+        assert unpacked.md == 10
+        assert unpacked.tl is None
+
+    def test_pack_unpack_with_tl(self):
+        """Тест round-trip с TL."""
+        sr = AuthParams(fv=256, sv=512, md=10, tl=30)
+        packed = sr.pack()
+        unpacked, _ = AuthParams.unpack(packed)
+        assert unpacked.fv == 256
+        assert unpacked.sv == 512
+        assert unpacked.md == 10
+        assert unpacked.tl == 30
 
 
 class TestAuthInfo:
@@ -157,10 +169,21 @@ class TestAuthInfo:
 
     def test_pack_unpack(self):
         """Тест round-trip."""
-        sr = AuthInfo(ai=b"\x01\x02\x03\x04")
+        sr = AuthInfo(unm="testuser", upsw="secret123")
         packed = sr.pack()
         unpacked, _ = AuthInfo.unpack(packed)
-        assert unpacked.ai == b"\x01\x02\x03\x04"
+        assert unpacked.unm == "testuser"
+        assert unpacked.upsw == "secret123"
+        assert unpacked.ss is None
+
+    def test_pack_unpack_with_ss(self):
+        """Тест с SS."""
+        sr = AuthInfo(unm="user", upsw="pass", ss="server-seq-1")
+        packed = sr.pack()
+        unpacked, _ = AuthInfo.unpack(packed)
+        assert unpacked.unm == "user"
+        assert unpacked.upsw == "pass"
+        assert unpacked.ss == "server-seq-1"
 
 
 class TestServiceInfo:
@@ -168,16 +191,17 @@ class TestServiceInfo:
 
     def test_pack_unpack(self):
         """Тест round-trip."""
+        srvp = ServiceInfo.SRVA | 0x00  # Запрашиваемый, наивысший приоритет
         sr = ServiceInfo(
             st=ServiceType.EGTS_TELEDATA_SERVICE,
             ss=ServiceState.EGTS_SST_IN_SERVICE,
-            srvp=b"\x01\x02",
+            srvp=srvp,
         )
         packed = sr.pack()
         unpacked, _ = ServiceInfo.unpack(packed)
         assert unpacked.st == ServiceType.EGTS_TELEDATA_SERVICE
         assert unpacked.ss == ServiceState.EGTS_SST_IN_SERVICE
-        assert unpacked.srvp == b"\x01\x02"
+        assert unpacked.srvp == srvp
 
 
 class TestResultCodeSubrecord:
@@ -204,7 +228,7 @@ class TestAuthService:
         service = AuthService()
         subrecords = [
             TermIdentity(tid=12345, flags=0),
-            VehicleData(vin="WVWZZZ3CZWE123456", vht=1),
+            VehicleData(vin="WVWZZZ3CZWE123456", vht=1, vpst=0x01),
         ]
         record = service.create_record(subrecords, rn=1)
         assert record.sst == ServiceType.EGTS_AUTH_SERVICE

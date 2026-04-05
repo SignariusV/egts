@@ -160,6 +160,7 @@ class SmsPdu:
     tp_ud: bytes = b""
     tp_srr: bool = False
     tp_rp: bool = False
+    _ud_header: bytes = b""  # Внутренний параметр для конкатенации (TP_UD_HEADER)
 
     def _encode_first_octet(self, has_srr: bool, vpf: ValidityPeriodFormat,
                            has_udhi: bool, mt: TPMessageType, has_rp: bool) -> int:
@@ -170,7 +171,7 @@ class SmsPdu:
         """
         return (
             ((1 if has_rp else 0) << 7) |
-            (0 << 6) |  # TP-UDHI = 0 для EGTS (нет заголовка)
+            ((1 if has_udhi else 0) << 6) |
             ((1 if has_srr else 0) << 5) |
             ((vpf & 0x03) << 3) |
             (0 << 2) |  # TP-RD = 0
@@ -180,12 +181,12 @@ class SmsPdu:
     def pack(self) -> bytes:
         """
         Упаковать SMS PDU.
-        
+
         Returns:
             Байты PDU сообщения.
         """
         result = b""
-        
+
         # === SMSC ===
         if self.smsc and self.smsc.number:
             smsc_encoded = self.smsc.encode()
@@ -196,25 +197,30 @@ class SmsPdu:
         else:
             # SMSC не указан — длина 0 (используется SMSC SIM)
             result += pack_byte(0)
-        
+
         # === TPDU ===
         vpf = ValidityPeriodFormat.NOT_PRESENT
         if self.tp_vp is not None:
             vpf = ValidityPeriodFormat.RELATIVE
-        
+
         has_rp = self.tp_rp
+        has_udhi = len(self._ud_header) > 0
+
+        # TP-UDL = длина данных + длина заголовка (если есть)
+        tp_udl = len(self._ud_header) + len(self.tp_ud)
+
         first_octet = self._encode_first_octet(
             has_srr=self.tp_srr,
             vpf=vpf,
-            has_udhi=False,
+            has_udhi=has_udhi,
             mt=TPMessageType.SMS_SUBMIT,
             has_rp=has_rp,
         )
         result += pack_byte(first_octet)
-        
+
         # TP-MR
         result += pack_byte(self.tp_mr)
-        
+
         # TP-DA (Destination Address)
         if self.destination:
             da_encoded = self.destination.encode()
@@ -225,23 +231,24 @@ class SmsPdu:
         else:
             result += pack_byte(0)
             result += pack_byte(0)
-        
+
         # TP-PID
         result += pack_byte(self.tp_pid)
-        
+
         # TP-DCS
         result += pack_byte(self.tp_dcs)
-        
+
         # TP-VP (опционально)
         if self.tp_vp is not None:
             result += pack_byte(self.tp_vp)
-        
+
         # TP-UDL (User Data Length) — длина в байтах для 8-bit
-        result += pack_byte(len(self.tp_ud))
-        
-        # TP-UD (User Data)
+        result += pack_byte(tp_udl)
+
+        # TP-UD (User Data) — заголовок + данные
+        result += self._ud_header
         result += self.tp_ud
-        
+
         return result
 
     @classmethod
@@ -325,55 +332,109 @@ class SmsPdu:
         )
 
 
+def _concatenation_header(csmrn: int, mnsm: int, sncsm: int) -> bytes:
+    """
+    Создать TP_UD_HEADER для конкатенированного SMS.
+
+    Таблица 12 ГОСТ: CSMRN + MNSM + SNCSM.
+    Формат: LUDH(1) + IEI(1) + LIE(1) + IED(3) = 6 байт.
+
+    Args:
+        csmrn: Номер конкатенируемого сообщения.
+        mnsm: Общее число частей.
+        sncsm: Номер текущей части.
+
+    Returns:
+        Байты заголовка конкатенации.
+    """
+    return bytes([
+        0x05,  # LUDH — длина заголовка (5 байт без LUDH)
+        0x00,  # IEI = 0x00 (concatenated short message)
+        0x03,  # LIE — длина данных информационного элемента (3 байта)
+        csmrn & 0xFF,  # CSMRN
+        mnsm & 0xFF,   # MNSM
+        sncsm & 0xFF,  # SNCSM
+    ])
+
+
+# Максимальный размер TP_UD для конкатенированного SMS
+# 140 (макс TP_UD) - 6 (TP_UD_HEADER) = 134 байта
+_CONCAT_SMS_PAYLOAD_SIZE = 134
+
+
 def split_egts_packet_for_sms(packet: bytes, max_pdu_size: int = 1360) -> list[SmsPdu]:
     """
-    Разбить EGTS пакет на SMS сообщения.
-    
-    Согласно ГОСТ: максимальный размер одного EGTS пакета через SMS = 1360 байт
-    (10 × (140 - 6) = 1360, где 140 — размер TP_UD, 6 — заголовок SMS).
-    
+    Разбить EGTS пакет на SMS сообщения с конкатенацией.
+
+    Согласно ГОСТ (раздел 5.7.2.3):
+    - Максимальный размер одного EGTS пакета через SMS = 1360 байт
+    - Используется механизм конкатенации SMS (таблица 12)
+    - Каждая часть содержит TP_UD_HEADER с CSMRN/MNSM/SNCSM
+    - Размер данных на часть = 140 - 6 = 134 байта
+
     Args:
         packet: Байты EGTS пакета.
-        max_pdu_size: Максимальный размер одного PDU (по умолчанию 1360).
-        
+        max_pdu_size: Максимальный размер EGTS пакета через SMS (по умолчанию 1360).
+
     Returns:
         Список SMS PDU с частями пакета.
     """
+    # Ограничиваем общий размер пакета
+    if len(packet) > max_pdu_size:
+        raise InvalidValueError(
+            "packet_size", len(packet),
+            f"превышает max_pdu_size={max_pdu_size}. "
+            f"Согласно ГОСТ 5.7.2.3, максимум = 10 × 134 = 1360 байт"
+        )
+
     chunks = []
+    total_parts = (len(packet) + _CONCAT_SMS_PAYLOAD_SIZE - 1) // _CONCAT_SMS_PAYLOAD_SIZE
     offset = 0
-    tp_mr = 0
-    
-    while offset < len(packet):
-        chunk = packet[offset:offset + max_pdu_size]
-        
+    tp_mr = 1
+    csmrn = tp_mr  # CSMRN = одинаковый для всех частей
+
+    for i in range(total_parts):
+        chunk = packet[offset:offset + _CONCAT_SMS_PAYLOAD_SIZE]
+        sncsm = i + 1  # SNCSM = номер текущей части (1-based)
+
+        # Заголовок конкатенации только для многосоставных сообщений
+        if total_parts > 1:
+            ud_header = _concatenation_header(csmrn, total_parts, sncsm)
+        else:
+            ud_header = b""
+
         pdu = SmsPdu(
             tp_mr=tp_mr,
             destination=PhoneNumber(number="112", ton=AddressTON.INTERNATIONAL),
             tp_ud=chunk,
+            _ud_header=ud_header,  # внутренний параметр для pack
         )
         chunks.append(pdu)
-        
-        offset += max_pdu_size
+
+        offset += _CONCAT_SMS_PAYLOAD_SIZE
         tp_mr += 1
-    
+
     return chunks
 
 
 def combine_sms_parts_to_egts(parts: list[SmsPdu]) -> bytes:
     """
-    Собрать EGTS пакет из SMS частей.
-    
+    Собрать EGTS пакет из SMS частей с конкатенацией.
+
     Args:
         parts: Список SMS PDU.
-        
+
     Returns:
         Полный EGTS пакет.
     """
+    if not parts:
+        return b""
+
     # Сортируем по TP-MR
     sorted_parts = sorted(parts, key=lambda p: p.tp_mr)
-    
+
     result = b""
     for part in sorted_parts:
         result += part.tp_ud
-    
+
     return result

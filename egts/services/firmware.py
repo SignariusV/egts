@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from ..constants import ServiceType, FirmwareSubrecordType, ObjectType, ModuleType
+from ..exceptions import InvalidValueError
 from ..types import (
     pack_byte,
     unpack_byte,
@@ -42,6 +43,12 @@ class ObjectDataHeader:
 
     def pack(self) -> bytes:
         """Упаковать заголовок."""
+        # Валидация: старший бит OT и MT зарезервирован (должен быть 0)
+        if self.ot & 0x80:
+            raise InvalidValueError("ot", self.ot, "старший бит OT зарезервирован (должен быть 0)")
+        if self.mt & 0x80:
+            raise InvalidValueError("mt", self.mt, "старший бит MT зарезервирован (должен быть 0)")
+
         result = b""
         result += pack_byte(self.oa)
         result += pack_byte(self.ot)
@@ -49,14 +56,14 @@ class ObjectDataHeader:
         result += pack_byte(self.cmi)
         result += pack_ushort(self.ver)
         result += pack_ushort(self.wos)
-        
-        # File Name (опционально)
+
+        # File Name (опционально) — pack_string уже добавляет null-терминатор
         if self.fn:
             result += pack_string(self.fn)
-        
-        # Delimiter (всегда 0x00)
-        result += pack_byte(0x00)
-        
+        else:
+            # Разделитель обязателен даже если FN отсутствует
+            result += pack_byte(0x00)
+
         return result
 
     @classmethod
@@ -126,6 +133,12 @@ class ServicePartData(EgtsSubrecord):
     od: bytes = b""  # Object Data
 
     def _pack_fields(self) -> bytes:
+        # Валидация: PN <= EPQ
+        if self.pn > self.epq:
+            raise InvalidValueError(
+                "pn", self.pn, f"PN ({self.pn}) не должен превышать EPQ ({self.epq})"
+            )
+
         result = b""
         result += pack_ushort(self.id)
         result += pack_ushort(self.pn)

@@ -23,9 +23,6 @@ class TestAccelDataStructure:
         packed = ads.pack()
         assert len(packed) == 8
         assert packed[0:2] == b'\x64\x00'  # RTM=100
-        # XAAV=50 (SHORT, little-endian)
-        # YAAV=-30 (SHORT, little-endian)
-        # ZAAV=98 (SHORT, little-endian)
 
     def test_roundtrip(self):
         """Round-trip."""
@@ -50,14 +47,13 @@ class TestAccelDataSubrecord:
         )
         packed = subrecord.pack()
         assert len(packed) > 0
-        # SA(1) + ATM(4) + ADS(8) = 13 байт + заголовок подзаписи
         assert packed[0] == EcallSubrecordType.EGTS_SR_ACCEL_DATA
 
     def test_roundtrip(self):
         """Round-trip."""
         original = AccelDataSubrecord(
             sa=2,
-            atm=1617206400,  # 2021-01-01 00:00:00
+            atm=1617206400,
             ads=[
                 AccelDataStructure(rtm=0, xaav=10, yaav=20, zaav=98),
                 AccelDataStructure(rtm=100, xaav=15, yaav=25, zaav=100),
@@ -79,21 +75,27 @@ class TestTrackDataStructure:
         """Упаковка со всеми полями."""
         tds = TrackDataStructure(
             rtm=500,
-            ln=55755826,  # 55.755826° (Moscow)
-            lg=37617300,  # 37.617300°
+            ln=55755826,
+            lg=37617300,
             alt=150,
+            sp=600,  # 60.0 км/ч
+            az=4500,  # 45.00°
+            val=0x0F,
         )
-        packed = tds.pack(has_rtm=True, has_alt=True)
-        assert len(packed) == 12  # 2 + 4 + 4 + 2
+        # RTM(2) + LN(4) + LG(4) + Alt(2) + Sp(2) + Az(2) + Val(1) = 17
+        packed = tds.pack(has_rtm=True, has_alt=True, has_sp=True, has_az=True)
+        assert len(packed) == 17
 
-    def test_pack_without_optional(self):
-        """Упаковка без опциональных полей."""
+    def test_pack_minimal(self):
+        """Упаковка только обязательных полей (LN, LG, Val)."""
         tds = TrackDataStructure(
             ln=55755826,
             lg=37617300,
+            val=0x01,
         )
-        packed = tds.pack(has_rtm=False, has_alt=False)
-        assert len(packed) == 8  # только LN + LG
+        # LN(4) + LG(4) + Val(1) = 9
+        packed = tds.pack()
+        assert len(packed) == 9
 
     def test_roundtrip_full(self):
         """Round-trip со всеми полями."""
@@ -102,52 +104,63 @@ class TestTrackDataStructure:
             ln=55755826,
             lg=37617300,
             alt=200,
+            sp=800,
+            az=9000,
+            val=0x0F,
         )
-        packed = original.pack(has_rtm=True, has_alt=True)
-        unpacked = TrackDataStructure.unpack(packed, has_rtm=True, has_alt=True)
+        packed = original.pack(has_rtm=True, has_alt=True, has_sp=True, has_az=True)
+        unpacked = TrackDataStructure.unpack(
+            packed, has_rtm=True, has_alt=True, has_sp=True, has_az=True
+        )
         assert unpacked.rtm == original.rtm
         assert unpacked.ln == original.ln
         assert unpacked.lg == original.lg
         assert unpacked.alt == original.alt
+        assert unpacked.sp == original.sp
+        assert unpacked.az == original.az
+        assert unpacked.val == original.val
 
 
 class TestTrackDataSubrecord:
     """Тесты для EGTS_SR_TRACK_DATA."""
 
-    def test_pack(self):
-        """Упаковка траектории."""
+    def test_pack_minimal(self):
+        """Упаковка траектории с минимальными данными."""
         subrecord = TrackDataSubrecord(
             sa=2,
             atm=1617206400,
             tds=[
-                TrackDataStructure(rtm=0, ln=55755826, lg=37617300, alt=150),
-                TrackDataStructure(rtm=1000, ln=55755900, lg=37617400, alt=155),
+                TrackDataStructure(ln=55755826, lg=37617300, val=0x01),
+                TrackDataStructure(ln=55755900, lg=37617400, val=0x01),
             ],
-            has_rtm=True,
-            has_alt=True,
         )
         packed = subrecord.pack()
         assert len(packed) > 0
         assert packed[0] == EcallSubrecordType.EGTS_SR_TRACK_DATA
 
-    def test_roundtrip(self):
-        """Round-trip."""
+    def test_roundtrip_full(self):
+        """Round-trip со всеми полями."""
         original = TrackDataSubrecord(
-            sa=3,
+            sa=2,
             atm=1617206400,
             tds=[
-                TrackDataStructure(rtm=0, ln=55755826, lg=37617300),
-                TrackDataStructure(rtm=500, ln=55755850, lg=37617350),
-                TrackDataStructure(rtm=1000, ln=55755900, lg=37617400),
+                TrackDataStructure(
+                    rtm=0, ln=55755826, lg=37617300,
+                    alt=150, sp=600, az=4500, val=0x0F,
+                ),
+                TrackDataStructure(
+                    rtm=1000, ln=55755900, lg=37617400,
+                    alt=155, sp=650, az=4600, val=0x0F,
+                ),
             ],
-            has_rtm=True,
-            has_alt=True,  # FIX: использовать 12-байтные TDS
         )
         packed = original.pack()
         unpacked, _ = TrackDataSubrecord.unpack(packed)
         assert unpacked.sa == original.sa
-        assert len(unpacked.tds) == len(original.tds)
-        assert unpacked.tds[0].ln == original.tds[0].ln
+        assert len(unpacked.tds) == 2
+        assert unpacked.tds[0].ln == 55755826
+        assert unpacked.tds[0].val == 0x0F
+        assert unpacked.tds[1].sp == 650
 
 
 class TestRawMsdDataSubrecord:
@@ -161,8 +174,7 @@ class TestRawMsdDataSubrecord:
         )
         packed = subrecord.pack()
         assert len(packed) > 0
-        # SRT(2) + SRL(2) + FM(1) + MSD(5) = 10
-        assert packed[0:2] == b'\x28\x00'  # SRT=40 (EGTS_SR_RAW_MSD_DATA)
+        assert packed[0:2] == b'\x28\x00'  # SRT=40
         assert packed[4] == 1  # FM
 
     def test_roundtrip(self):

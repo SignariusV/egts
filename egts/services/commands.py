@@ -68,91 +68,115 @@ class CommandData(EgtsSubrecord):
     """
     Подзапись данных команды (Таблицы 29-30 ГОСТ).
 
+    Таблица 29:
+    - CT (старшие 4 бита) + CCT (младшие 4 бита) = 1 байт
+    - CID = UINT (4 байта)
+    - SID = UINT (4 байта)
+    - Flags (ACFE, CHSFE) = 1 байт
+    - CHS = BYTE (опц., при CHSFE=1)
+    - ACL = BYTE (опц., при ACFE=1)
+    - AC = BINARY 0..255 (опц., при ACFE=1)
+    - CD = BINARY (тело команды, содержит таблицу 30 или другие данные)
+
+    Таблица 30 (формат команд внутри CD):
+    - ADR = USHORT (2 байта)
+    - SZ (старшие 4 бита) + ACT (младшие 4 бита) = 1 байт
+    - CCD = USHORT (2 байта)
+    - DT = BINARY (опц.)
+
     Attributes:
-        ct: Тип команды.
+        ct: Тип команды (старшие 4 бита).
+        cct: Тип подтверждения команды (младшие 4 бита).
         cid: Идентификатор команды.
         sid: Идентификатор отправителя.
-        flags: Флаги (ACFE, CHSFE).
-        adr: Адрес модуля.
-        act_sz: Действие + размер авторизации.
-        ccd: Код команды.
-        authorization_code: Код авторизации (опц., если ACFE=1).
-        charset: Кодировка данных команды (опц., если CHSFE=1).
-        command_data: Данные команды.
+        acfe: Флаг наличия кода авторизации.
+        chsfe: Флаг наличия кодировки.
+        chs: Кодировка данных команды (опц., при CHSFE=1).
+        acl: Длина кода авторизации (опц., при ACFE=1).
+        ac: Код авторизации (опц., при ACFE=1).
+        command_data: Тело команды (CD).
     """
 
     ct: CommandType = CommandType.CT_COM
+    cct: int = 0
     cid: int = 0
     sid: int = 0
-    flags: int = 0
-    adr: int = 0
-    act_sz: int = 0
-    ccd: int = 0
-    authorization_code: Optional[bytes] = None
-    charset: Charset = Charset.CP1251
+    acfe: bool = False
+    chsfe: bool = False
+    chs: int = Charset.CP1251
+    acl: int = 0
+    ac: bytes = b""
     command_data: bytes = b""
 
-    # Битовые флаги
+    # Битовые флаги (таблица 29)
     FLAG_ACFE = 0x80  # Наличие кода авторизации
     FLAG_CHSFE = 0x40  # Наличие кодировки
 
     def _pack_fields(self) -> bytes:
-        data = pack_byte(self.ct)
+        # CT (старшие 4 бита) + CCT (младшие 4 бита)
+        ct_cct = ((int(self.ct) & 0x0F) << 4) | (int(self.cct) & 0x0F)
+        data = pack_byte(ct_cct)
         data += pack_uint(self.cid)
         data += pack_uint(self.sid)
-        data += pack_byte(self.flags)
-        data += pack_ushort(self.adr)
-        data += pack_byte(self.act_sz)
-        data += pack_ushort(self.ccd)
 
-        # Код авторизации (если ACFE=1)
-        if self.flags & self.FLAG_ACFE:
-            auth_code = self.authorization_code or b""
-            data += pack_byte(len(auth_code))
-            data += auth_code
+        # Flags
+        flags = 0
+        if self.acfe:
+            flags |= self.FLAG_ACFE
+        if self.chsfe:
+            flags |= self.FLAG_CHSFE
+        data += pack_byte(flags)
 
-        # Кодировка (если CHSFE=1)
-        if self.flags & self.FLAG_CHSFE:
-            data += pack_byte(self.charset)
+        # CHS опционально
+        if self.chsfe:
+            data += pack_byte(self.chs)
 
-        # Данные команды
+        # AC опционально
+        if self.acfe:
+            acl_val = len(self.ac)
+            data += pack_byte(acl_val)
+            data += self.ac
+
+        # Тело команды
         data += self.command_data
-
         return data
 
     def _unpack_fields(self, data: bytes, offset: int, length: int) -> int:
         end_offset = offset + length
 
-        self.ct = CommandType(unpack_byte(data, offset))
+        # CT (старшие 4 бита) + CCT (младшие 4 бита)
+        ct_cct = unpack_byte(data, offset)
         offset += 1
+        self.ct = CommandType((ct_cct >> 4) & 0x0F)
+        self.cct = int(ct_cct) & 0x0F
+
         self.cid = unpack_uint(data, offset)
         offset += 4
         self.sid = unpack_uint(data, offset)
         offset += 4
-        self.flags = unpack_byte(data, offset)
-        offset += 1
-        self.adr = unpack_ushort(data, offset)
-        offset += 2
-        self.act_sz = unpack_byte(data, offset)
-        offset += 1
-        self.ccd = unpack_ushort(data, offset)
-        offset += 2
 
-        # Код авторизации (если ACFE=1)
-        if self.flags & self.FLAG_ACFE:
-            if offset < end_offset:
-                auth_len = unpack_byte(data, offset)
-                offset += 1
-                self.authorization_code = data[offset:offset + auth_len]
-                offset += auth_len
+        # Flags
+        flags = unpack_byte(data, offset)
+        offset += 1
+        self.acfe = bool(flags & self.FLAG_ACFE)
+        self.chsfe = bool(flags & self.FLAG_CHSFE)
 
-        # Кодировка (если CHSFE=1)
-        if self.flags & self.FLAG_CHSFE:
+        # CHS опционально
+        if self.chsfe:
             if offset < end_offset:
-                self.charset = Charset(unpack_byte(data, offset))
+                self.chs = unpack_byte(data, offset)
                 offset += 1
 
-        # Данные команды (всё оставшееся)
+        # AC опционально
+        if self.acfe:
+            if offset < end_offset:
+                self.acl = unpack_byte(data, offset)
+                offset += 1
+                if offset + self.acl <= end_offset:
+                    self.ac = data[offset:offset + self.acl]
+                    offset += self.acl
+
+        # Тело команды (всё оставшееся)
         if offset < end_offset:
             self.command_data = data[offset:end_offset]
             offset = end_offset

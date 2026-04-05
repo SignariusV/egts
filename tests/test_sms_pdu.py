@@ -119,11 +119,13 @@ class TestSplitCombine:
     """Тесты для разбиения/сборки EGTS пакетов."""
 
     def test_split_small_packet(self):
-        """Разбиение маленького пакета (1 SMS)."""
+        """Разбиение маленького пакета (1 SMS, без заголовка конкатенации)."""
         packet = bytes(range(50))
         parts = split_egts_packet_for_sms(packet)
         assert len(parts) == 1
         assert parts[0].tp_ud == packet
+        # Для односоставных SMS заголовок конкатенации не добавляется
+        assert len(parts[0]._ud_header) == 0
 
     def test_combine_single(self):
         """Сборка из одной части."""
@@ -133,17 +135,29 @@ class TestSplitCombine:
         assert combined == packet
 
     def test_split_large_packet(self):
-        """Разбиение большого пакета."""
-        packet = bytes(range(256)) * 10  # 2560 байт
+        """Разбиение большого пакета (в пределах 1360 байт)."""
+        packet = bytes(range(256)) * 4  # 1024 байт < 1360
         parts = split_egts_packet_for_sms(packet, max_pdu_size=1360)
-        assert len(parts) == 2
-        assert parts[0].tp_mr == 0
-        assert parts[1].tp_mr == 1
+        # 1024 / 134 = ~8 частей
+        assert len(parts) == 8
+        assert parts[0].tp_mr == 1
+        assert parts[1].tp_mr == 2
+        # Все части имеют заголовок конкатенации (многосоставное сообщение)
+        assert all(len(p._ud_header) == 6 for p in parts)
+
+    def test_oversized_packet_rejected(self):
+        """Пакет > 1360 байт вызывает ошибку."""
+        from egts.exceptions import InvalidValueError
+        packet = bytes(range(256)) * 10  # 2560 байт > 1360
+        with pytest.raises(InvalidValueError):
+            split_egts_packet_for_sms(packet, max_pdu_size=1360)
 
     def test_combine_multiple(self):
         """Сборка из нескольких частей."""
-        packet = bytes(range(100)) * 20  # 2000 байт
-        parts = split_egts_packet_for_sms(packet, max_pdu_size=500)
+        # Пакет > 134 байт, будет разбит на несколько SMS
+        packet = bytes(range(200))  # 200 байт > 134
+        parts = split_egts_packet_for_sms(packet)
+        assert len(parts) == 2  # ceil(200/134) = 2
         combined = combine_sms_parts_to_egts(parts)
         assert combined == packet
 
@@ -157,3 +171,26 @@ class TestSplitCombine:
         parts = split_egts_packet_for_sms(original)
         combined = combine_sms_parts_to_egts(parts)
         assert combined == original
+
+    def test_concatenation_header(self):
+        """Проверка формата заголовка конкатенации."""
+        from egts.sms_pdu import _concatenation_header
+        header = _concatenation_header(csmrn=5, mnsm=10, sncsm=3)
+        assert header[0] == 0x05  # LUDH
+        assert header[1] == 0x00  # IEI
+        assert header[2] == 0x03  # LIE
+        assert header[3] == 5     # CSMRN
+        assert header[4] == 10    # MNSM
+        assert header[5] == 3     # SNCSM
+
+    def test_pdu_contains_udhi(self):
+        """Проверка что PDU содержит UDHI=1 для конкатенации."""
+        packet = bytes(range(200))  # > 134 байт, будет разбит
+        parts = split_egts_packet_for_sms(packet)
+        for part in parts:
+            packed = part.pack()
+            # SMSC не указан -> длина 0 (1 байт)
+            # Далее идёт TPDU
+            # Первый октет TPDU должен иметь UDHI=1 (бит 6)
+            tpdu_first_octet = packed[1]
+            assert tpdu_first_octet & 0x40, f"UDHI должен быть установлен, got {tpdu_first_octet:#x}"

@@ -29,12 +29,9 @@ class TestCommandData:
         """Тест базовой команды без опциональных полей."""
         sr = CommandData(
             ct=CommandType.CT_COM,
+            cct=0,
             cid=1,
             sid=100,
-            flags=0,
-            adr=0,
-            act_sz=0,
-            ccd=0x0203,  # EGTS_GPRS_APN
             command_data=b"internet",
         )
         packed = sr.pack()
@@ -42,79 +39,91 @@ class TestCommandData:
         assert unpacked.ct == CommandType.CT_COM
         assert unpacked.cid == 1
         assert unpacked.sid == 100
-        assert unpacked.ccd == 0x0203
         assert unpacked.command_data == b"internet"
+        assert unpacked.acfe is False
+        assert unpacked.chsfe is False
 
     def test_pack_unpack_with_auth_code(self):
         """Тест с кодом авторизации (ACFE=1)."""
         sr = CommandData(
             ct=CommandType.CT_COM,
+            cct=0,
             cid=2,
             sid=200,
-            flags=CommandData.FLAG_ACFE,
-            adr=0,
-            act_sz=4,
-            ccd=0x0203,
-            authorization_code=b"\xAB\xCD\xEF",
+            acfe=True,
+            ac=b"\xAB\xCD\xEF",
             command_data=b"test",
         )
         packed = sr.pack()
         unpacked, _ = CommandData.unpack(packed)
-        assert unpacked.authorization_code == b"\xAB\xCD\xEF"
+        assert unpacked.acfe is True
+        assert unpacked.ac == b"\xAB\xCD\xEF"
         assert unpacked.command_data == b"test"
 
     def test_pack_unpack_with_charset(self):
         """Тест с кодировкой (CHSFE=1)."""
         sr = CommandData(
             ct=CommandType.CT_COM,
+            cct=0,
             cid=3,
             sid=300,
-            flags=CommandData.FLAG_CHSFE,
-            adr=0,
-            act_sz=0,
-            ccd=0x0203,
-            charset=Charset.ASCII,
+            chsfe=True,
+            chs=Charset.ASCII,
             command_data=b"hello",
         )
         packed = sr.pack()
         unpacked, _ = CommandData.unpack(packed)
-        assert unpacked.charset == Charset.ASCII
+        assert unpacked.chsfe is True
+        assert unpacked.chs == Charset.ASCII
 
     def test_pack_unpack_with_both_flags(self):
         """Тест с обоими флагами."""
         sr = CommandData(
             ct=CommandType.CT_COM,
+            cct=0,
             cid=4,
             sid=400,
-            flags=CommandData.FLAG_ACFE | CommandData.FLAG_CHSFE,
-            adr=10,
-            act_sz=3,
-            ccd=0x0204,
-            authorization_code=b"\x01\x02",
-            charset=Charset.ASCII,
+            acfe=True,
+            ac=b"\x01\x02",
+            chsfe=True,
+            chs=Charset.ASCII,
             command_data=b"apn.test",
         )
         packed = sr.pack()
         unpacked, _ = CommandData.unpack(packed)
-        assert unpacked.authorization_code == b"\x01\x02"
-        assert unpacked.charset == Charset.ASCII
+        assert unpacked.acfe is True
+        assert unpacked.ac == b"\x01\x02"
+        assert unpacked.chsfe is True
+        assert unpacked.chs == Charset.ASCII
         assert unpacked.command_data == b"apn.test"
 
     def test_empty_command_data(self):
         """Тест с пустыми данными команды."""
         sr = CommandData(
             ct=CommandType.CT_MSGCONF,
+            cct=0,
             cid=5,
             sid=500,
-            flags=0,
-            adr=0,
-            act_sz=0,
-            ccd=0,
             command_data=b"",
         )
         packed = sr.pack()
         unpacked, _ = CommandData.unpack(packed)
         assert unpacked.command_data == b""
+
+    def test_ct_cct_packing(self):
+        """Тест что CT и CCT упакованы в один байт."""
+        sr = CommandData(
+            ct=CommandType.CT_COM,
+            cct=CommandConfirmType.CC_OK,
+            cid=1,
+            sid=100,
+        )
+        packed = sr.pack()
+        # pack добавляет SRT(2) + SRL(2) перед данными
+        # CT+CCT находится на позиции 4 (после SRT+SRL)
+        ct_cct_byte = packed[4]
+        # CT_COM=5 (0b0101), CC_OK=0 -> (5<<4)|0 = 0x50
+        assert ct_cct_byte == 0x50
 
 
 class TestCommandsService:
@@ -130,12 +139,9 @@ class TestCommandsService:
         service = CommandsService()
         cmd = CommandData(
             ct=CommandType.CT_COM,
+            cct=0,
             cid=1,
             sid=100,
-            flags=0,
-            adr=0,
-            act_sz=0,
-            ccd=0x0203,
             command_data=b"test",
         )
         record = service.create_record([cmd], rn=1)
@@ -147,12 +153,9 @@ class TestCommandsService:
         service = CommandsService()
         cmd = CommandData(
             ct=CommandType.CT_COM,
+            cct=0,
             cid=1,
             sid=100,
-            flags=0,
-            adr=0,
-            act_sz=0,
-            ccd=0x0203,
             command_data=b"data",
         )
         record = service.create_record([cmd], rn=1)
@@ -160,4 +163,3 @@ class TestCommandsService:
         assert len(parsed) == 1
         assert isinstance(parsed[0], CommandData)
         assert parsed[0].cid == 1
-        assert parsed[0].ccd == 0x0203

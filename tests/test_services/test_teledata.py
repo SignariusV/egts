@@ -2,110 +2,94 @@
 
 import pytest
 
-from egts.services.teledata import (
-    TeledataService,
-    AccelPoint,
+from egts.services.teledata import TeledataService
+from egts.services.ecall import (
+    AccelDataStructure,
     AccelDataSubrecord,
-    TrackPoint,
+    TrackDataStructure,
     TrackDataSubrecord,
     RawMsdDataSubrecord,
 )
 from egts.constants import ServiceType
 
 
-class TestAccelPoint:
-    """Тесты AccelPoint."""
-
-    def test_pack_unpack(self):
-        """Тест round-trip."""
-        point = AccelPoint(rtm=1609459200, x=100, y=-50, z=980)
-        packed = point.pack()
-        unpacked, _ = AccelPoint.unpack(packed)
-        assert unpacked.rtm == 1609459200
-        assert unpacked.x == 100
-        assert unpacked.y == -50
-        assert unpacked.z == 980
-
-
-class TestAccelDataSubrecord:
-    """Тесты AccelDataSubrecord."""
+class TestAccelDataSubrecordEcall:
+    """Тесты AccelDataSubrecord (из ecall)."""
 
     def test_pack_unpack_single_point(self):
         """Тест с одной точкой."""
-        sr = AccelDataSubrecord(points=[
-            AccelPoint(rtm=1609459200, x=100, y=-50, z=980),
-        ])
-        packed = sr.pack()
-        unpacked, _ = AccelDataSubrecord.unpack(packed)
-        assert len(unpacked.points) == 1
-        assert unpacked.points[0].rtm == 1609459200
-        assert unpacked.points[0].x == 100
-
-    def test_pack_unpack_multiple_points(self):
-        """Тест с несколькими точками."""
-        sr = AccelDataSubrecord(points=[
-            AccelPoint(rtm=1609459200, x=100, y=0, z=980),
-            AccelPoint(rtm=1609459201, x=150, y=-10, z=985),
-            AccelPoint(rtm=1609459202, x=200, y=-20, z=990),
-        ])
-        packed = sr.pack()
-        unpacked, _ = AccelDataSubrecord.unpack(packed)
-        assert len(unpacked.points) == 3
-        assert unpacked.points[1].rtm == 1609459201
-        assert unpacked.points[2].y == -20
-
-
-class TestTrackPoint:
-    """Тесты TrackPoint."""
-
-    def test_pack_unpack(self):
-        """Тест round-trip."""
-        point = TrackPoint(
-            lat=55751244,  # Москва
-            lon=37618423,
-            alt=150,
-            speed=600,  # 60.0 км/ч
-            azimuth=4500,  # 45.00°
-            rtm=1609459200,
+        sr = AccelDataSubrecord(
+            sa=1,
+            atm=1609459200,
+            ads=[AccelDataStructure(rtm=100, xaav=100, yaav=-50, zaav=980)],
         )
-        packed = point.pack()
-        unpacked, _ = TrackPoint.unpack(packed)
-        assert unpacked.lat == 55751244
-        assert unpacked.lon == 37618423
-        assert unpacked.alt == 150
-        assert unpacked.speed == 600
-        assert unpacked.azimuth == 4500
-        assert unpacked.rtm == 1609459200
-
-
-class TestTrackDataSubrecord:
-    """Тесты TrackDataSubrecord."""
-
-    def test_pack_unpack_single_point(self):
-        """Тест с одной точкой."""
-        sr = TrackDataSubrecord(points=[
-            TrackPoint(lat=55751244, lon=37618423, alt=150, speed=600, azimuth=4500, rtm=1609459200),
-        ])
         packed = sr.pack()
-        unpacked, _ = TrackDataSubrecord.unpack(packed)
-        assert len(unpacked.points) == 1
-        assert unpacked.points[0].lat == 55751244
+        unpacked, _ = AccelDataSubrecord.unpack(packed)
+        assert len(unpacked.ads) == 1
+        assert unpacked.ads[0].xaav == 100
+        assert unpacked.ads[0].yaav == -50
 
     def test_pack_unpack_multiple_points(self):
         """Тест с несколькими точками."""
-        sr = TrackDataSubrecord(points=[
-            TrackPoint(lat=55751244, lon=37618423, alt=150, speed=600, azimuth=4500, rtm=1609459200),
-            TrackPoint(lat=55751300, lon=37618500, alt=155, speed=650, azimuth=4600, rtm=1609459210),
-        ])
+        sr = AccelDataSubrecord(
+            sa=3,
+            atm=1609459200,
+            ads=[
+                AccelDataStructure(rtm=100, xaav=100, yaav=0, zaav=980),
+                AccelDataStructure(rtm=200, xaav=150, yaav=-10, zaav=985),
+                AccelDataStructure(rtm=300, xaav=200, yaav=-20, zaav=990),
+            ],
+        )
+        packed = sr.pack()
+        unpacked, _ = AccelDataSubrecord.unpack(packed)
+        assert len(unpacked.ads) == 3
+        assert unpacked.ads[1].rtm == 200
+        assert unpacked.ads[2].yaav == -20
+
+
+class TestTrackDataSubrecordEcall:
+    """Тесты TrackDataSubrecord (из ecall)."""
+
+    def test_pack_unpack_single_point_minimal(self):
+        """Тест с одной точкой (минимальная структура: LN, LG, Val)."""
+        sr = TrackDataSubrecord(
+            sa=1,
+            atm=1609459200,
+            tds=[TrackDataStructure(ln=55751244, lg=37618423, val=0x01)],
+        )
         packed = sr.pack()
         unpacked, _ = TrackDataSubrecord.unpack(packed)
-        assert len(unpacked.points) == 2
-        assert unpacked.points[0].lon == 37618423
-        assert unpacked.points[1].lon == 37618500
+        assert len(unpacked.tds) == 1
+        assert unpacked.tds[0].ln == 55751244
+        assert unpacked.tds[0].lg == 37618423
+        assert unpacked.tds[0].val == 0x01
+
+    def test_pack_unpack_with_all_fields(self):
+        """Тест со всеми полями."""
+        sr = TrackDataSubrecord(
+            sa=2,
+            atm=1609459200,
+            tds=[
+                TrackDataStructure(
+                    rtm=0, ln=55751244, lg=37618423,
+                    alt=150, sp=600, az=4500, val=0x0F,
+                ),
+                TrackDataStructure(
+                    rtm=1000, ln=55751300, lg=37618500,
+                    alt=155, sp=650, az=4600, val=0x0F,
+                ),
+            ],
+        )
+        packed = sr.pack()
+        unpacked, _ = TrackDataSubrecord.unpack(packed)
+        assert len(unpacked.tds) == 2
+        assert unpacked.tds[0].ln == 55751244
+        assert unpacked.tds[1].lg == 37618500
+        assert unpacked.tds[0].val == 0x0F
 
 
-class TestRawMsdDataSubrecord:
-    """Тесты RawMsdDataSubrecord."""
+class TestRawMsdDataSubrecordEcall:
+    """Тесты RawMsdDataSubrecord (из ecall)."""
 
     def test_pack_unpack(self):
         """Тест round-trip."""
@@ -122,25 +106,3 @@ class TestTeledataService:
         """Тест типа сервиса."""
         service = TeledataService()
         assert service.SERVICE_TYPE == ServiceType.EGTS_TELEDATA_SERVICE
-
-    def test_create_record(self):
-        """Тест создания записи."""
-        service = TeledataService()
-        sr = AccelDataSubrecord(points=[
-            AccelPoint(rtm=1609459200, x=100, y=0, z=980),
-        ])
-        record = service.create_record([sr], rn=1)
-        assert record.sst == ServiceType.EGTS_TELEDATA_SERVICE
-        assert record.rst == ServiceType.EGTS_TELEDATA_SERVICE
-
-    def test_parse_record(self):
-        """Тест разбора записи."""
-        service = TeledataService()
-        sr = AccelDataSubrecord(points=[
-            AccelPoint(rtm=1609459200, x=100, y=-50, z=980),
-        ])
-        record = service.create_record([sr], rn=1)
-        parsed = service.parse_record(record)
-        assert len(parsed) == 1
-        assert isinstance(parsed[0], AccelDataSubrecord)
-        assert len(parsed[0].points) == 1
